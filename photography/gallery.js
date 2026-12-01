@@ -32,7 +32,7 @@ async function load(){
   projects.forEach((p,i)=>{
     const a=el('a','','photo-collection-link');
     a.href='/photography/?project='+encodeURIComponent(p.id);
-    const year=(p.project_date||'').slice(0,4);
+    const year=p.project_date?new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',...(p.date_precision==='month'?{}:{day:'numeric'}),timeZone:'UTC'}).format(new Date(p.project_date+'T00:00:00Z')):'';
     a.append(el('span',String(i+1).padStart(2,'0'),'project-accordion-number'),el('h2',p.title),el('span',year,'photo-collection-meta'),el('span','→','photo-arrow'));
     grid.append(a);
   });
