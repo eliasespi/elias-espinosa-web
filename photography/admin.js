@@ -18,7 +18,7 @@ function dateFields(form,date='',precision='month'){
  form.append(label,dateLabel);
 }
 function datePayload(f){const value=String(f.get('date')||''),precision=f.get('precision')==='month'?'month':'day';return {project_date:value?(precision==='month'?value+'-01':value):null,date_precision:precision}}
-const create=document.querySelector('#create');const createButton=create.querySelector('button');dateFields(create);create.append(createButton);
+const create=document.querySelector('#create');dateFields(create);
 document.querySelector('#create').onsubmit=e=>{e.preventDefault();run(async()=>{const f=new FormData(e.target);const created=await db('photo_projects','',{method:'POST',body:JSON.stringify({title:String(f.get('title')).trim(),...datePayload(f)})});activeId=created[0].id;dialog.close();e.target.reset();e.target.elements.precision.dispatchEvent(new Event('change'));await render();say('Collection created.')})};
 const projectQuery=id=>'id=eq.'+encodeURIComponent(id);
 const imageQuery=id=>'id=eq.'+encodeURIComponent(id);
