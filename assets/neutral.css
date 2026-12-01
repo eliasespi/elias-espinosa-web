@@ -257,3 +257,75 @@ a.site-frame:hover,
     gap: 10px;
   }
 }
+
+
+/* Public portfolio: small, responsive gestures; no layout or navigation changes. */
+@keyframes portfolio-arrive {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes portfolio-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+body[data-page] .minimal-home h1 {
+  animation: portfolio-arrive .46s var(--ease) both;
+}
+body[data-page] .minimal-home nav a {
+  position: relative;
+  display: inline-block;
+  transition: color .22s ease, translate .26s var(--ease);
+  animation: portfolio-arrive .38s var(--ease) both;
+}
+body[data-page] .minimal-home nav a:nth-child(1) { animation-delay: 60ms; }
+body[data-page] .minimal-home nav a:nth-child(2) { animation-delay: 105ms; }
+body[data-page] .minimal-home nav a:nth-child(3) { animation-delay: 150ms; }
+body[data-page] .minimal-home nav a:nth-child(4) { animation-delay: 195ms; }
+body[data-page] .minimal-home nav a::after {
+  content: ""; position: absolute; inset: auto 0 -3px;
+  height: 1px; background: var(--line-dark);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .28s var(--ease);
+}
+body[data-page] .minimal-home nav a:hover,
+body[data-page] .minimal-home nav a:focus-visible { text-decoration: none; color: var(--forest); translate: 0 -1px; }
+body[data-page] .minimal-home nav a:hover::after,
+body[data-page] .minimal-home nav a:focus-visible::after { transform: scaleX(1); }
+body[data-page] .minimal-home nav a:active { translate: 0 1px; }
+body[data-page] .site-header .brand,
+body[data-page] .site-footer .brand,
+body[data-page] .site-footer a,
+body[data-page] .nav-toggle { transition: color .2s ease, transform .25s var(--ease); }
+body[data-page] .site-header .brand:hover,
+body[data-page] .site-footer a:hover { color: var(--forest); transform: translateY(-1px); }
+body[data-page] .site-footer { animation: portfolio-fade .4s ease both; }
+body[data-page] .about-profile-photo { overflow: hidden; }
+body[data-page] .about-profile-photo img { transition: transform .55s var(--ease); }
+body[data-page] .about-profile-photo:hover img { transform: scale(1.015); }
+body[data-page] .project-accordion summary {
+  transition: background .24s ease;
+}
+body[data-page] .project-accordion summary:hover,
+body[data-page] .project-accordion summary:focus-visible {
+  background: color-mix(in srgb, var(--paper-deep) 36%, transparent);
+}
+body[data-page] .project-accordion-title h2,
+body[data-page] .project-accordion-toggle { transition: transform .25s var(--ease), color .2s ease; }
+body[data-page] .project-accordion summary:hover .project-accordion-title h2 { transform: translateX(3px); }
+body[data-page] .project-accordion[open] > .project-accordion-body { animation: portfolio-arrive .3s var(--ease) both; }
+body[data-page] .contact-button { transition: transform .22s var(--ease), background .22s ease, color .22s ease, border-color .22s ease, box-shadow .25s ease; }
+body[data-page] .contact-button:hover { box-shadow: 0 4px 14px #25272a0b; }
+body[data-page] .contact-button:active { transform: scale(.99); }
+@media (hover: none) {
+  body[data-page] .about-profile-photo:hover img { transform: none; }
+}
+@media (max-width: 700px) {
+  body[data-page] .site-nav.is-open { animation: portfolio-arrive .24s var(--ease) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page] *, body[data-page] *::before, body[data-page] *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+  body[data-page] .minimal-home nav a:hover,
+  body[data-page] .minimal-home nav a:active { translate: none; }
+}
