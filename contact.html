@@ -73,12 +73,26 @@
         rgba(10,15,18,.12) 72%,
         rgba(10,15,18,.31) 100%);
     }
-    /* Two quiet, high-contrast editorial calls to action. */
+    /* A centered pair of actions over the full-page photograph. */
+    body[data-page="contact"] #content {
+      display: grid;
+      place-items: center;
+      padding: 88px var(--gutter) 0;
+    }
+    body[data-page="contact"] .contact-page-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
     body[data-page="contact"] .contact-actions {
-      width: min(448px, calc(100% - 2 * var(--gutter)));
+      width: min(448px, 100%);
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-inline: var(--gutter) auto;
+      margin: 0;
     }
     body[data-page="contact"] .contact-button {
       min-height: 58px;
@@ -128,6 +142,9 @@
       outline-offset: 4px;
     }
     body[data-page="contact"] .contact-button:active { transform: translateY(0); }
+    @media (max-width: 700px) {
+      body[data-page="contact"] #content { padding-top: 76px; }
+    }
     @media (max-width: 420px) {
       body[data-page="contact"] .contact-actions { gap: 10px; }
       body[data-page="contact"] .contact-button { min-height: 54px; padding-inline: 14px; }
@@ -149,7 +166,7 @@
   </header>
 
   <main id="content" tabindex="-1">
-    <section class="editorial-page-hero"><div class="editorial-page-heading wrap"><h1>Contact</h1></div></section>
+    <h1 class="contact-page-title">Contact</h1>
 
     <section class="contact-actions" aria-label="Contact methods">
       <a class="contact-button contact-button-primary" href="mailto:eliasmespi@gmail.com"><span>Email</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
