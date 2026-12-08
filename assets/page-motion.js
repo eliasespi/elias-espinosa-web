@@ -5,7 +5,7 @@ const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const active = new Map();
 const seen = new WeakSet();
 
-function enter(element, { delay = 0, distance = 9, duration = 650, from = .16 } = {}) {
+function enter(element, { delay = 0, distance = 6, duration = 460, from = .65 } = {}) {
   if (!element || motion.matches) return;
   active.get(element)?.complete();
   const animation = animate(element, {
@@ -41,9 +41,9 @@ document.addEventListener('focusin', event => {
 window.addEventListener('pagehide', finish);
 
 const heading = document.querySelector('.editorial-page-heading h1');
-enter(heading, { distance: 13, duration: 780 });
+enter(heading, { distance: 8, duration: 480, from: .6 });
 const caption = document.querySelector('.photo-coming-soon');
-if (caption && !caption.hidden) enter(caption, { delay: 120, distance: 6, duration: 650 });
+if (caption && !caption.hidden) enter(caption, { delay: 50, distance: 4, duration: 420 });
 
 const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   let index = 0;
@@ -51,14 +51,7 @@ const observer = 'IntersectionObserver' in window ? new IntersectionObserver(ent
     if (!entry.isIntersecting) continue;
     observer.unobserve(entry.target);
     const target = entry.target;
-    if (target.matches('.contact-actions')) {
-      enter(target, { delay: 100, distance: 8 });
-      target.querySelectorAll('.contact-button').forEach((button, i) => {
-        enter(button, { distance: 0, from: .4, delay: 120 + i * 75, duration: 520 });
-      });
-    } else {
-      enter(target, { delay: 100 + Math.min(index++, 4) * 65 });
-    }
+    enter(target, { delay: 50 + Math.min(index++, 4) * 45 });
   }
 }, { threshold: .08 }) : null;
 
@@ -70,7 +63,7 @@ function watch(element) {
 }
 
 document.querySelectorAll(
-  '.about-profile-text p, .about-profile-photo, .project-accordion, .contact-actions, .photo-studio-bar, .photo-status'
+  '.about-profile-text p, .about-profile-photo, .project-accordion, .contact-actions, .photo-studio-bar'
 ).forEach(watch);
 
 // Collections are inserted asynchronously by the existing gallery.
@@ -82,7 +75,7 @@ if (gallery) {
   const image = document.querySelector('#photo-carousel-image');
   image?.addEventListener('load', () => {
     if (!image.closest('.photo-carousel')?.hidden) {
-      enter(image, { distance: 0, duration: 720, from: .55 });
+      enter(image, { distance: 0, duration: 400, from: .7 });
     }
   });
 }
@@ -91,7 +84,7 @@ if (gallery) {
 document.querySelectorAll('.project-accordion').forEach(project => {
   project.addEventListener('toggle', () => {
     const body = project.querySelector('.project-accordion-body');
-    if (project.open) enter(body, { distance: 5, duration: 400 });
+    if (project.open) enter(body, { distance: 4, duration: 300 });
     else active.get(body)?.complete();
   });
 });

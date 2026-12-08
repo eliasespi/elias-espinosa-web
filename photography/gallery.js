@@ -63,7 +63,7 @@ async function load(){
     return;
   }
   loadCarousel(projects).catch(()=>{});
-  status.textContent=projects.length?'':'No collections yet.';
+  status.textContent='';
   projects.forEach((p,i)=>{
     const a=el('a','','photo-collection-link');
     a.href='/photography/?project='+encodeURIComponent(p.id);

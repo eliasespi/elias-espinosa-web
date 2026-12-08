@@ -24,16 +24,16 @@
 }
 
 /* Gallery gestures share the same timing and palette as the public pages. */
-.photo-collection-link { transition: background .24s ease; animation: portfolio-arrive .35s var(--ease) both; }
+.photo-collection-link { transition: background .24s ease; }
 .photo-collection-link h2,.photo-arrow { transition: transform .25s var(--ease),color .22s ease; }
 .photo-collection-link:hover,.photo-collection-link:focus-visible { background: color-mix(in srgb,var(--paper-deep) 36%,transparent); }
-.photo-collection-link:hover h2,.photo-collection-link:focus-visible h2 { transform:translateX(3px); }
-.photo-collection-link:hover .photo-arrow,.photo-collection-link:focus-visible .photo-arrow { transform:translateX(4px); color:var(--ink); }
-.photo-frame { animation:portfolio-arrive .4s var(--ease) both; }
+
+.photo-collection-link:hover .photo-arrow,.photo-collection-link:focus-visible .photo-arrow { color:var(--ink); }
+
 .photo-frame button { overflow:hidden; }
 .photo-frame img { transition:transform .5s var(--ease); }
-@media(hover:hover) { .photo-frame button:hover img { transform:scale(1.018); } }
-.photo-frame button:active img { transform:scale(1.005); }
+
+
 .photo-collections dialog[open] { animation:portfolio-arrive .25s var(--ease) both; }
 .photo-collections dialog[open]::backdrop { animation:portfolio-fade .22s ease both; }
 @media(prefers-reduced-motion:reduce) {

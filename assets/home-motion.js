@@ -19,14 +19,14 @@ if (photograph && links.length && !motion.matches) {
   };
   intro = createTimeline({ autoplay: false, onComplete: cleanup });
   intro
-    .add(photograph, { scale: { from: 1.035, to: 1 }, duration: 1700, ease: 'outQuart' }, 0)
+    .add(photograph, { scale: { from: 1.015, to: 1 }, duration: 750, ease: 'outQuart' }, 0)
     .add(links, {
-      opacity: { from: .25, to: 1 },
-      y: { from: 8, to: 0 },
-      duration: 620,
-      delay: stagger(75),
-      ease: 'outCubic'
-    }, 340);
+      opacity: { from: .65, to: 1 },
+      y: { from: 6, to: 0 },
+      duration: 460,
+      delay: stagger(45),
+      ease: 'outQuart'
+    }, 100);
   document.addEventListener('focusin', finish);
   motion.addEventListener('change', finish);
   intro.play();

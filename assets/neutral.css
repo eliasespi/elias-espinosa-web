@@ -297,11 +297,10 @@ body[data-page] .site-footer .brand,
 body[data-page] .site-footer a,
 body[data-page] .nav-toggle { transition: color .2s ease, transform .25s var(--ease); }
 body[data-page] .site-header .brand:hover,
-body[data-page] .site-footer a:hover { color: var(--forest); transform: translateY(-1px); }
-body[data-page] .site-footer { animation: portfolio-fade .4s ease both; }
+body[data-page] .site-footer a:hover { color: var(--forest); }
+
 body[data-page] .about-profile-photo { overflow: hidden; }
-body[data-page] .about-profile-photo img { transition: transform .55s var(--ease); }
-body[data-page] .about-profile-photo:hover img { transform: scale(1.015); }
+
 body[data-page] .project-accordion summary {
   transition: background .24s ease;
 }
@@ -311,10 +310,10 @@ body[data-page] .project-accordion summary:focus-visible {
 }
 body[data-page] .project-accordion-title h2,
 body[data-page] .project-accordion-toggle { transition: transform .25s var(--ease), color .2s ease; }
-body[data-page] .project-accordion summary:hover .project-accordion-title h2 { transform: translateX(3px); }
-body[data-page] .project-accordion[open] > .project-accordion-body { animation: portfolio-arrive .3s var(--ease) both; }
+
+
 body[data-page] .contact-button { transition: transform .22s var(--ease), background .22s ease, color .22s ease, border-color .22s ease, box-shadow .25s ease; }
-body[data-page] .contact-button:hover { box-shadow: 0 4px 14px #25272a0b; }
+
 body[data-page] .contact-button:active { transform: scale(.99); }
 @media (hover: none) {
   body[data-page] .about-profile-photo:hover img { transform: none; }
