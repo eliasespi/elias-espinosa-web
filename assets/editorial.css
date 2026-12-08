@@ -120,8 +120,23 @@ body[data-page="contact"] .contact-actions{margin-top:clamp(40px,6vw,88px)}
 .editorial-home::before{background:linear-gradient(180deg,rgba(13,18,17,.55),rgba(13,18,17,.10) 28%,rgba(13,18,17,.10) 60%,rgba(13,18,17,.36))}
 .editorial-hero-action{top:84%}
 .editorial-hero-action a{background:rgba(12,18,15,.48)}
-body[data-page="contact"] .editorial-page-hero{background-image:url('/assets/contact-background.webp');background-position:center 51%}
-body[data-page="contact"] .editorial-page-hero::before{background:linear-gradient(180deg,rgba(13,18,17,.54),rgba(13,18,17,.12) 43%,rgba(13,18,17,.36))}
+body[data-page="contact"]{
+ background:linear-gradient(180deg,rgba(13,18,17,.55),rgba(13,18,17,.16) 39%,rgba(13,18,17,.24) 68%,rgba(13,18,17,.55)),url('/assets/contact-background.webp') center center/cover no-repeat;
+ background-color:#303c35;color:#fffdf6;
+}
+body[data-page="contact"] .editorial-page-hero{background:transparent}
+body[data-page="contact"] .editorial-page-hero::before{display:none}
+body[data-page="contact"] .contact-button{
+ color:#fffdf6;border-color:rgba(255,255,255,.8);background:rgba(12,18,15,.30);
+}
+body[data-page="contact"] .contact-button-primary{background:rgba(12,18,15,.55)}
+body[data-page="contact"] .contact-button:hover,body[data-page="contact"] .contact-button:focus-visible{
+ color:#242922;background:#f6f5f1;border-color:#f6f5f1;
+}
+body[data-page="contact"] .site-footer{border-color:rgba(255,255,255,.4)}
+body[data-page="contact"] .site-footer .brand,body[data-page="contact"] .site-footer a,
+body[data-page="contact"] .site-footer>div>span,body[data-page="contact"] .site-footer a:hover{color:#fffdf6}
+body[data-page="contact"] :focus-visible{outline-color:#fffdf6}
 body:is([data-page="projects"],[data-page="photography"]) .editorial-page-hero{background-image:none;background-color:#303c35}
 .photo-carousel{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
 .photo-carousel img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;filter:saturate(.92)}
