@@ -9,6 +9,7 @@ async function load(){
   const projects=await db('photo_projects','select=*&published=eq.true&order=project_date.desc');
   const id=new URLSearchParams(location.search).get('project');
   if(id){
+    document.querySelector('.photo-coming-soon')?.setAttribute('hidden','');
     const p=projects.find(x=>x.id===id);
     if(!p){status.textContent='Collection not found.';return}
     document.querySelector('#collection-title').textContent=p.title;
