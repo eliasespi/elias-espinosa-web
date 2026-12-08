@@ -40,24 +40,24 @@ const indexNav = document.querySelector('#hub-index');
 const stage = document.querySelector('#hub-stage');
 const archive = document.querySelector('#photo-archive');
 const backLink = document.querySelector('.photo-back');
-const previous = document.querySelector('#hub-prev');
-const next = document.querySelector('#hub-next');
-let records = [], selected = 0, routeVersion = 0;
+let records = [], selected = null, routeVersion = 0;
+let coverObserver;
 
 function folderHref(id) { return '/photography/?project='+encodeURIComponent(id); }
 function makeCard(project,i) {
-  const card = el('button','','hub-card');
-  card.type='button';
+  const card = el('a','','hub-card');
+  card.href=folderHref(project.id);
+  card.setAttribute('aria-label','Open '+project.title);
   const paper = el('span','','hub-card-paper');
   const overlay = el('span','','hub-card-label');
   const date = formattedDate(project);
   const state = el('span',date ? date+' · Coming soon' : 'Coming soon','hub-card-state');
   overlay.append(el('span',project.title,'hub-card-wordmark'),state);
   card.append(paper,overlay);
-  card.onclick=()=>navigate(project.id);
+  card.addEventListener('click',event=>intercept(event,()=>navigate(project.id)));
   const tab = el('button',project.title);
   tab.type='button';
-  tab.onclick=()=>select(i);
+  tab.onclick=()=>{card.scrollIntoView({block:'center',behavior:motion.matches?'instant':'smooth'});card.focus({preventScroll:true});};
   track.append(card);
   indexNav.append(tab);
   return {project,card,tab,state,coverPromise:null};
@@ -79,78 +79,22 @@ function loadCover(record) {
   })();
   return record.coverPromise;
 }
-function select(index) {
-  const n=records.length;
-  if(!n) return;
-  selected=(index+n)%n;
-  const active=records[selected];
-  // Only the active album and its immediate neighbors receive a visible position.
-  for(let i=0;i<n;i++){
-    const record=records[i];
-    let offset=i-selected;
-    if(n>2 && offset>n/2) offset-=n;
-    if(n>2 && offset< -n/2) offset+=n;
-    const isActive=i===selected, isNear=Math.abs(offset)<=1;
-    record.card.style.setProperty('--offset',String(Math.max(-2,Math.min(2,offset))));
-    record.card.style.zIndex=String(isActive?3:isNear?2:1);
-    record.card.classList.toggle('is-active',isActive);
-    record.card.classList.toggle('is-near',isNear);
-    record.card.tabIndex=isNear?0:-1;
-    record.card.setAttribute('aria-hidden',String(!isNear));
-    record.card.setAttribute('aria-label','Open '+record.project.title);
-    if(isActive) record.tab.setAttribute('aria-current','true');
-    else record.tab.removeAttribute('aria-current');
-    if(isNear) loadCover(record);
-  }
-  const position=document.querySelector('#hub-position');
-  position.textContent=String(selected+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
-  position.setAttribute('aria-label',active.project.title+', collection '+(selected+1)+' of '+n);
-  previous.disabled=next.disabled=n<2;
-
+// Load cover images only as their rows approach the viewport.
+function watchCovers() {
+  if(coverObserver)return;
+  const byCard = new Map(records.map(record=>[record.card,record]));
+  if('IntersectionObserver' in window){
+    coverObserver=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        coverObserver.unobserve(entry.target);
+        const record=byCard.get(entry.target);
+        if(record){record.card.classList.add('is-revealed');loadCover(record);}
+      }
+    },{rootMargin:'300px 0px',threshold:0});
+    records.forEach(record=>coverObserver.observe(record.card));
+  }else records.forEach(loadCover);
 }
-previous.onclick=()=>select(selected-1);
-next.onclick=()=>select(selected+1);
-hub.addEventListener('keydown',event=>{
-  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
-    event.preventDefault();
-    select(selected+(event.key==='ArrowLeft'?-1:1));
-  }else if(event.key==='Home'||event.key==='End'){
-    event.preventDefault();
-    select(event.key==='Home'?0:records.length-1);
-  }
-});
-let swipeStart=null, suppressClickUntil=0;
-stage.addEventListener('pointerdown',event=>{
-  if(event.button!==0&&event.pointerType!=='touch') return;
-  swipeStart={x:event.clientX,y:event.clientY,id:event.pointerId};
-});
-stage.addEventListener('pointerup',event=>{
-  if(!swipeStart||event.pointerId!==swipeStart.id) return;
-  const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;
-  swipeStart=null;
-  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){
-    suppressClickUntil=Date.now()+350;
-    select(selected+(dx<0?1:-1));
-  }
-});
-let wheelOffset=0, lastWheel=0;
-stage.addEventListener('wheel',event=>{
-  const dx=event.shiftKey?event.deltaY:event.deltaX;
-  if(!event.shiftKey&&Math.abs(dx)<=Math.abs(event.deltaY)) return;
-  if(!dx) return;
-  event.preventDefault();
-  wheelOffset+=dx;
-  const now=Date.now();
-  if(Math.abs(wheelOffset)>48&&now-lastWheel>450){
-    select(selected+(wheelOffset>0?1:-1));
-    wheelOffset=0;
-    lastWheel=now;
-  }
-},{passive:false});
-stage.addEventListener('pointercancel',()=>{swipeStart=null;});
-stage.addEventListener('click',event=>{
-  if(Date.now()<suppressClickUntil){event.preventDefault();event.stopImmediatePropagation();}
-},true);
 
 function intercept(event,action){
   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
@@ -170,7 +114,6 @@ function routeError() {
 }
 async function renderRoute({scroll=false}={}) {
   const version=++routeVersion;
-  swipeStart=null; suppressClickUntil=0; wheelOffset=0;
   const id=new URLSearchParams(location.search).get('project');
   if(viewer.open) viewer.close();
   grid.replaceChildren();
@@ -181,7 +124,7 @@ async function renderRoute({scroll=false}={}) {
     const record=records.find(r=>r.project.id===id);
     hub.hidden=true;archive.hidden=false;backLink.hidden=false;
     if(!record){archive.hidden=true;title.textContent='Photography';status.textContent='Collection not found.';return;}
-    selected=records.indexOf(record);
+    selected=record;
     if(scroll) window.scrollTo({top:0,behavior:'instant'});
     await loadCollection(record.project,version);
     if(scroll&&version===routeVersion) title.focus({preventScroll:true});
@@ -191,11 +134,13 @@ async function renderRoute({scroll=false}={}) {
     backLink.hidden=true;archive.hidden=true;
     hub.hidden=false;
     stage.hidden=!records.length;
-    document.querySelector('.hub-focus').hidden=!records.length;
     document.querySelector('.hub-directory').hidden=!records.length;
     if(!records.length){status.textContent='Collections coming soon.';subtitle.textContent='Coming soon.';subtitle.hidden=false;}
-    else select(selected);
-    if(scroll){window.scrollTo({top:0,behavior:'instant'}); title.focus({preventScroll:true});}
+    else watchCovers();
+    if(scroll){
+      if(selected){selected.card.scrollIntoView({block:'center',behavior:'instant'}); selected.card.focus({preventScroll:true});}
+      else {window.scrollTo({top:0,behavior:'instant'}); title.focus({preventScroll:true});}
+    }
   }
 }
 

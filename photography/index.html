@@ -17,8 +17,8 @@
   <link rel="stylesheet" href="/assets/inner.css?v=20261126-2">
   <script defer src="/assets/script.js?v=20261126-3"></script>
   <link rel="stylesheet" href="/assets/editorial.css?v=20261208-12">
-  <link rel="stylesheet" href="/photography/studio.css?v=20261208-14">
-  <script type="module" src="/photography/gallery.js?v=20261208-14"></script>
+  <link rel="stylesheet" href="/photography/studio.css?v=20261208-15">
+  <script type="module" src="/photography/gallery.js?v=20261208-15"></script>
 </head>
 <body data-page="photography" class="photography-archive">
   <a class="skip" href="#content">Skip to content</a>
@@ -38,18 +38,13 @@
     </section>
     <p id="status" class="photo-status wrap" role="status">Loading collections…</p>
     <section id="collection-hub" class="collection-hub" aria-label="Browse collections" hidden>
-      <div id="hub-stage" class="hub-stage" aria-label="Collection carousel">
-        <div id="hub-track" class="hub-track"></div>
-      </div>
-      <div class="hub-focus wrap" aria-label="Collection navigation">
-        <button id="hub-prev" class="hub-step" type="button" aria-label="Previous collection">←</button>
-        <span id="hub-position" class="hub-position" aria-live="polite"></span>
-        <button id="hub-next" class="hub-step" type="button" aria-label="Next collection">→</button>
-      </div>
       <details class="hub-directory wrap">
         <summary>Collection index</summary>
         <nav id="hub-index" class="hub-index" aria-label="Collection index"></nav>
       </details>
+      <div id="hub-stage" class="hub-stage" aria-label="Photography collections">
+        <div id="hub-track" class="hub-track"></div>
+      </div>
       <div class="hub-admin wrap">
         <span id="hub-total"></span>
         <a href="/photography/admin/" class="photo-studio-link">Manage photos &amp; folders <span aria-hidden="true">↗</span></a>
