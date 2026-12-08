@@ -1,159 +1,75 @@
-/* Projects is a quiet, paper-toned portfolio index, not another photo hero. */
-body[data-page="projects"] .site-header {
-  position: relative;
-  background: var(--paper);
-  color: var(--ink);
-}
-body[data-page="projects"] .nav-bar {
-  border-bottom-color: var(--line-dark);
-}
-body[data-page="projects"] .site-header .brand,
-body[data-page="projects"] .site-header .brand:hover,
-body[data-page="projects"] .site-nav a,
-body[data-page="projects"] .nav-toggle {
-  color: var(--ink);
-}
-body[data-page="projects"] .site-header :focus-visible {
-  outline-color: var(--ink);
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  src: url("/assets/fonts/UnifrakturMaguntia-Book.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-.project-intro {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  width: min(1000px, calc(100% - 2 * var(--gutter)));
-  padding-block: clamp(32px, 4vw, 56px) 24px;
+/* A single, centered project entry in the same tonal palette as the other pages. */
+body[data-page="projects"] {
+  background: #303c35;
+  color: #fffdf6;
 }
-.project-intro h1 {
-  font-size: clamp(44px, 5vw, 64px);
-  line-height: 1;
-  letter-spacing: -.05em;
+body[data-page="projects"] .site-header {
+  position: relative;
+  background: transparent;
 }
-.project-intro > p {
-  color: var(--muted);
-  font-size: 14px;
-  padding-bottom: 6px;
-}
-.project-index {
-  width: min(1000px, calc(100% - 2 * var(--gutter)));
-  max-width: none;
-  border-top: 1px solid var(--line-dark);
-  margin-bottom: clamp(48px, 6vw, 88px);
-}
-.project-feature {
+body[data-page="projects"] .project-directory {
   display: grid;
-  grid-template-columns: minmax(0, .75fr) minmax(0, 1.35fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 48px);
-  padding-block: clamp(20px, 3vw, 36px);
-  border-bottom: 1px solid var(--line-dark);
+  place-items: center;
+  padding: 40px var(--gutter);
 }
-.project-feature-copy {
-  min-width: 0;
-  padding-block: 12px;
+.project-title-row {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
 }
-.project-feature-meta {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 13px;
+.project-title-row h1 {
+  font-size: inherit;
   font-weight: 400;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 20px;
+  line-height: 1;
+  letter-spacing: 0;
 }
-.project-feature-meta span + span::before {
-  content: "";
-  display: inline-block;
-  vertical-align: middle;
-  width: 24px;
-  height: 1px;
-  background: var(--line-dark);
-  margin-right: 16px;
-}
-.project-feature-copy h2 {
-  font: 400 clamp(32px, 3.7vw, 46px)/1.04 var(--serif);
-  letter-spacing: -.045em;
-  overflow-wrap: anywhere;
-}
-.project-feature-copy p {
-  font-size: clamp(15px, 1.3vw, 17px);
-  line-height: 1.65;
-  color: var(--muted);
-  max-width: 30ch;
-  margin-top: 16px;
-}
-.project-feature-link {
+.project-wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 32px;
-  min-height: 48px;
-  padding: 10px 16px;
-  margin-top: 20px;
-  border: 1px solid var(--ink);
-  font-size: 14px;
-  font-weight: 500;
-  transition: color .16s var(--ease), background .16s var(--ease);
+  gap: clamp(12px, 2vw, 22px);
+  padding: 12px 4px;
+  transition: color .18s var(--ease);
 }
-.project-feature-link:hover,
-.project-feature-link:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
+.project-index-number {
+  color: rgba(255,253,246,.68);
+  font: 300 clamp(18px, 2.1vw, 24px)/1 var(--sans);
+  font-variant-numeric: tabular-nums;
 }
-.project-feature-visual {
-  display: block;
-  background: #e3dfd6;
-  padding: clamp(16px, 2vw, 24px);
-  border: 1px solid #d7d2c7;
-  transition: background .18s var(--ease);
+.project-name {
+  font: 400 clamp(38px, 4.2vw, 54px)/1.12 "UnifrakturMaguntia", Georgia, serif;
+  white-space: nowrap;
+  transition: opacity .18s var(--ease);
 }
-.project-feature-visual:hover,
-.project-feature-visual:focus-visible {
-  background: #d9d5ca;
+.project-wordmark:hover .project-name {
+  opacity: .72;
 }
-.project-feature-visual img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid rgba(35,39,34,.12);
+.project-wordmark:focus-visible {
+  outline-color: #fffdf6;
 }
-@media(max-width: 800px) {
-  .project-feature {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .project-feature-copy {
-    padding-block: 0;
-  }
-  .project-feature-meta {
-    margin-bottom: 16px;
-  }
-  .project-feature-copy h2 {
-    font-size: clamp(32px, 7vw, 42px);
-  }
+body[data-page="projects"] .site-footer {
+  border-color: rgba(255,255,255,.23);
 }
-@media(max-width: 700px) {
-  body[data-page="projects"] .site-nav.is-open {
-    background: var(--paper);
-    border-color: var(--line-dark);
-  }
-  body[data-page="projects"] .site-nav a {
-    border-color: var(--line);
-  }
-  .project-intro {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-    padding-block: 28px 20px;
-  }
-  .project-intro h1 {
-    font-size: clamp(42px, 11vw, 52px);
-  }
-  .project-intro > p {
-    padding: 0;
-  }
-  .project-feature-visual {
-    padding: 16px;
-  }
+body[data-page="projects"] .site-footer .brand,
+body[data-page="projects"] .site-footer a,
+body[data-page="projects"] .site-footer > div > span,
+body[data-page="projects"] .site-footer a:hover {
+  color: #fffdf6;
+}
+body[data-page="projects"] .site-footer :focus-visible {
+  outline-color: #fffdf6;
+}
+@media (max-width: 360px) {
+  .project-name { font-size: 34px; }
+  .project-wordmark { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-wordmark, .project-name { transition: none; }
 }
