@@ -166,12 +166,12 @@ body:is([data-page="projects"],[data-page="photography"]) .editorial-page-hero{b
 }
 
 /* Subtle film texture for the home photograph only; the image itself stays original. */
-body[data-page="home"] .hero-photograph{filter:saturate(.93) contrast(.97) brightness(1.01)}
+body[data-page="home"] .hero-photograph{filter:grayscale(1) contrast(1.055) brightness(1.01)}
 body[data-page="home"] .hero-photograph::after{
- content:'';position:absolute;inset:0;pointer-events:none;opacity:.17;mix-blend-mode:soft-light;
+ content:'';position:absolute;inset:0;pointer-events:none;opacity:.20;mix-blend-mode:soft-light;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
  background-size:180px 180px;
 }
 body[data-page="home"] .editorial-home::before{
- background:linear-gradient(180deg,rgba(16,22,25,.52),rgba(16,22,25,.38) 10%,rgba(16,22,25,.035) 31%,rgba(16,22,25,.04) 66%,rgba(16,22,25,.24));
+ background:linear-gradient(180deg,rgba(18,18,18,.52),rgba(18,18,18,.38) 10%,rgba(18,18,18,.035) 31%,rgba(18,18,18,.04) 66%,rgba(18,18,18,.24));
 }
