@@ -47,8 +47,8 @@ body[data-page="about"] .about-banner h1 {
 }
 body[data-page="about"] .about-banner::before {
   background:
-    linear-gradient(90deg, rgba(12,17,17,.16), transparent 60%),
-    linear-gradient(180deg, rgba(12,17,17,.75), rgba(12,17,17,.43) 38%, rgba(12,17,17,.39) 52%, rgba(12,17,17,.74));
+    linear-gradient(90deg, rgba(12,17,17,.20), transparent 60%),
+    linear-gradient(180deg, rgba(12,17,17,.80), rgba(12,17,17,.51) 38%, rgba(12,17,17,.47) 52%, rgba(12,17,17,.79));
 }
 .about-banner-pause {
   position: absolute;
