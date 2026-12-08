@@ -22,10 +22,11 @@ body[data-page="projects"] .site-header :focus-visible {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  padding-block: clamp(44px, 5.5vw, 80px) 32px;
+  width: min(1000px, calc(100% - 2 * var(--gutter)));
+  padding-block: clamp(32px, 4vw, 56px) 24px;
 }
 .project-intro h1 {
-  font-size: clamp(56px, 6.8vw, 92px);
+  font-size: clamp(44px, 5vw, 64px);
   line-height: 1;
   letter-spacing: -.05em;
 }
@@ -35,7 +36,7 @@ body[data-page="projects"] .site-header :focus-visible {
   padding-bottom: 6px;
 }
 .project-index {
-  width: calc(100% - 2 * var(--gutter));
+  width: min(1000px, calc(100% - 2 * var(--gutter)));
   max-width: none;
   border-top: 1px solid var(--line-dark);
   margin-bottom: clamp(48px, 6vw, 88px);
@@ -44,8 +45,8 @@ body[data-page="projects"] .site-header :focus-visible {
   display: grid;
   grid-template-columns: minmax(0, .75fr) minmax(0, 1.35fr);
   align-items: center;
-  gap: clamp(32px, 6vw, 88px);
-  padding-block: clamp(24px, 4vw, 56px);
+  gap: clamp(24px, 4vw, 48px);
+  padding-block: clamp(20px, 3vw, 36px);
   border-bottom: 1px solid var(--line-dark);
 }
 .project-feature-copy {
@@ -60,7 +61,7 @@ body[data-page="projects"] .site-header :focus-visible {
   font-weight: 400;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 .project-feature-meta span + span::before {
   content: "";
@@ -72,12 +73,12 @@ body[data-page="projects"] .site-header :focus-visible {
   margin-right: 16px;
 }
 .project-feature-copy h2 {
-  font: 400 clamp(36px, 4.6vw, 64px)/1.04 var(--serif);
+  font: 400 clamp(32px, 3.7vw, 46px)/1.04 var(--serif);
   letter-spacing: -.045em;
   overflow-wrap: anywhere;
 }
 .project-feature-copy p {
-  font-size: clamp(16px, 1.4vw, 19px);
+  font-size: clamp(15px, 1.3vw, 17px);
   line-height: 1.65;
   color: var(--muted);
   max-width: 30ch;
@@ -89,7 +90,7 @@ body[data-page="projects"] .site-header :focus-visible {
   gap: 32px;
   min-height: 48px;
   padding: 10px 16px;
-  margin-top: 28px;
+  margin-top: 20px;
   border: 1px solid var(--ink);
   font-size: 14px;
   font-weight: 500;
@@ -103,7 +104,7 @@ body[data-page="projects"] .site-header :focus-visible {
 .project-feature-visual {
   display: block;
   background: #e3dfd6;
-  padding: clamp(20px, 3vw, 44px);
+  padding: clamp(16px, 2vw, 24px);
   border: 1px solid #d7d2c7;
   transition: background .18s var(--ease);
 }
@@ -129,7 +130,7 @@ body[data-page="projects"] .site-header :focus-visible {
     margin-bottom: 16px;
   }
   .project-feature-copy h2 {
-    font-size: clamp(36px, 8vw, 56px);
+    font-size: clamp(32px, 7vw, 42px);
   }
 }
 @media(max-width: 700px) {
@@ -144,10 +145,10 @@ body[data-page="projects"] .site-header :focus-visible {
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
-    padding-block: 32px 24px;
+    padding-block: 28px 20px;
   }
   .project-intro h1 {
-    font-size: clamp(48px, 13vw, 64px);
+    font-size: clamp(42px, 11vw, 52px);
   }
   .project-intro > p {
     padding: 0;
