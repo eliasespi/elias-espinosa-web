@@ -1,4 +1,4 @@
-/* An edge-to-edge contact sheet using Elias's public Instagram photographs. */
+/* A slow, continuous photographic contact sheet. */
 body[data-page="about"] .about-banner {
   background: #303c35;
   min-height: clamp(320px, 43svh, 440px);
@@ -7,30 +7,83 @@ body[data-page="about"] .about-banner {
   position: absolute;
   inset: 0;
   z-index: -2;
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 1px;
   overflow: hidden;
 }
-.about-banner-photos img {
+.about-banner-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+.about-banner-reel {
+  display: flex;
+  flex: none;
+  gap: 1px;
+  padding-right: 1px;
+  height: 100%;
+}
+.about-banner-reel img {
   display: block;
-  min-width: 0;
-  width: 100%;
+  flex: none;
+  width: clamp(168px, 14.285vw, 320px);
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: saturate(.94);
+  filter: saturate(.9);
 }
-.about-banner-photos img:first-child { object-position: 40% center; }
-.about-banner-photos img:nth-child(5) { object-position: 48% center; }
+.about-banner-reel img[src$="portrait-jeep.jpg"] { object-position: 40% center; }
+.about-banner-reel img[src$="forest-portrait.jpg"] { object-position: 48% center; }
+.about-banner.is-animated .about-banner-track {
+  animation: about-photo-reel 96s linear infinite;
+  will-change: transform;
+}
+.about-banner.is-paused .about-banner-track { animation-play-state: paused; }
+@keyframes about-photo-reel {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(-50%,0,0); }
+}
 body[data-page="about"] .about-banner::before {
-  background: linear-gradient(180deg, rgba(12,17,17,.64), rgba(12,17,17,.16) 34%, rgba(12,17,17,.08) 54%, rgba(12,17,17,.48));
+  background: linear-gradient(180deg, rgba(12,17,17,.67), rgba(12,17,17,.33) 34%, rgba(12,17,17,.27) 55%, rgba(12,17,17,.60));
+}
+.about-banner-pause {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 40px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: rgba(12,17,17,.20);
+  border: 1px solid rgba(255,253,246,.58);
+  border-radius: 50%;
+  color: #fffdf6;
+  cursor: pointer;
+}
+.about-banner-pause[hidden] { display: none; }
+.about-banner-pause span {
+  width: 8px;
+  height: 11px;
+  border-inline: 2px solid currentColor;
+}
+.about-banner.is-paused .about-banner-pause span {
+  width: 0;
+  height: 0;
+  border: 0;
+  border-block: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  margin-left: 2px;
+}
+.about-banner-pause:hover, .about-banner-pause:focus-visible {
+  background: rgba(12,17,17,.55);
+  outline-color: #fffdf6;
 }
 @media (max-width: 800px) {
-  body[data-page="about"] .about-banner { min-height: 360px; }
-  .about-banner-photos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-  }
-  .about-banner-photos img:last-child { grid-column: span 2; }
+  body[data-page="about"] .about-banner { min-height: 340px; }
+  .about-banner-reel img { width: clamp(135px, 38vw, 230px); }
+  .about-banner.is-animated .about-banner-track { animation-duration: 80s; }
+  .about-banner-pause { bottom: 28px; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-banner.is-animated .about-banner-track { animation: none; will-change: auto; }
+  .about-banner-reel[aria-hidden="true"] { display: none; }
+  .about-banner-pause { display: none; }
 }

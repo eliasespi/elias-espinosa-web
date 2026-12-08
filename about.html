@@ -17,8 +17,9 @@
   <link rel="stylesheet" href="/assets/inner.css?v=20261126-2">
   <script defer src="/assets/script.js?v=20261126-3"></script>
   <link rel="stylesheet" href="/assets/editorial.css?v=20261208-12">
-  <link rel="stylesheet" href="/assets/about-banner.css?v=20261208-1">
+  <link rel="stylesheet" href="/assets/about-banner.css?v=20261208-2">
   <script type="module" src="/assets/page-motion.js?v=20261208-12"></script>
+  <script defer src="/assets/about-banner.js?v=20261208-1"></script>
 </head>
 <body data-page="about">
   <a class="skip" href="#content">Skip to content</a>
@@ -33,15 +34,25 @@
   <main id="content" tabindex="-1">
     <section class="editorial-page-hero about-banner">
       <div class="about-banner-photos" aria-hidden="true">
-        <img src="/assets/about/portrait-jeep.jpg" alt="" width="480" height="640" fetchpriority="high">
-        <img src="/assets/about/vineyard.jpg" alt="" width="640" height="427">
-        <img src="/assets/about/wine-cellar.jpg" alt="" width="480" height="640">
-        <img src="/assets/about/mountain.jpg" alt="" width="480" height="640">
-        <img src="/assets/about/forest-portrait.jpg" alt="" width="480" height="640">
-        <img src="/assets/about/dining-room.jpg" alt="" width="571" height="640">
-        <img src="/assets/about/window-interior.jpg" alt="" width="640" height="427">
+        <div class="about-banner-track">
+          <div class="about-banner-reel">
+            <img src="/assets/about/portrait-jeep.jpg" alt="" width="480" height="640" fetchpriority="high">
+            <img src="/assets/about/vineyard.jpg" alt="" width="640" height="427">
+            <img src="/assets/about/wine-cellar.jpg" alt="" width="480" height="640">
+            <img src="/assets/about/mountain.jpg" alt="" width="480" height="640">
+            <img src="/assets/about/forest-portrait.jpg" alt="" width="480" height="640">
+            <img src="/assets/about/dining-room.jpg" alt="" width="571" height="640">
+            <img src="/assets/about/window-interior.jpg" alt="" width="640" height="427">
+            <img src="/assets/about/road-portrait.jpg" alt="" width="480" height="640">
+            <img src="/assets/about/forest-sign.jpg" alt="" width="640" height="428">
+            <img src="/assets/about/friends.jpg" alt="" width="521" height="640">
+            <img src="/assets/about/lake-crossing.jpg" alt="" width="640" height="360">
+            <img src="/assets/about/summer-jeep.jpg" alt="" width="640" height="448">
+          </div>
+        </div>
       </div>
       <div class="editorial-page-heading wrap"><h1>About</h1></div>
+      <button class="about-banner-pause" type="button" aria-label="Pause photo carousel" hidden><span aria-hidden="true"></span></button>
     </section>
     <section class="about-profile wrap">
       <div class="about-profile-copy">
