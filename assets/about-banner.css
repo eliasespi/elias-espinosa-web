@@ -1,7 +1,11 @@
 /* A slow, continuous photographic contact sheet. */
 body[data-page="about"] .about-banner {
   background: #303c35;
-  min-height: clamp(320px, 43svh, 440px);
+  min-height: clamp(220px, 27svh, 280px);
+  padding: 96px 0 26px;
+}
+body[data-page="about"] .about-banner h1 {
+  font-size: clamp(44px, 6vw, 80px);
 }
 .about-banner-photos {
   position: absolute;
@@ -42,12 +46,14 @@ body[data-page="about"] .about-banner {
   to { transform: translate3d(-50%,0,0); }
 }
 body[data-page="about"] .about-banner::before {
-  background: linear-gradient(180deg, rgba(12,17,17,.67), rgba(12,17,17,.33) 34%, rgba(12,17,17,.27) 55%, rgba(12,17,17,.60));
+  background:
+    linear-gradient(90deg, rgba(12,17,17,.16), transparent 60%),
+    linear-gradient(180deg, rgba(12,17,17,.75), rgba(12,17,17,.43) 38%, rgba(12,17,17,.39) 52%, rgba(12,17,17,.74));
 }
 .about-banner-pause {
   position: absolute;
   right: var(--gutter);
-  bottom: 40px;
+  bottom: 26px;
   display: grid;
   place-items: center;
   width: 34px;
@@ -77,10 +83,11 @@ body[data-page="about"] .about-banner::before {
   outline-color: #fffdf6;
 }
 @media (max-width: 800px) {
-  body[data-page="about"] .about-banner { min-height: 340px; }
+  body[data-page="about"] .about-banner { min-height: 210px; padding: 88px 0 20px; }
+  body[data-page="about"] .about-banner h1 { font-size: clamp(42px, 10vw, 64px); }
   .about-banner-reel img { width: clamp(135px, 38vw, 230px); }
   .about-banner.is-animated .about-banner-track { animation-duration: 80s; }
-  .about-banner-pause { bottom: 28px; width: 44px; height: 44px; }
+  .about-banner-pause { bottom: 20px; width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .about-banner.is-animated .about-banner-track { animation: none; will-change: auto; }
