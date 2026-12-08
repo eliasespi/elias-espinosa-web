@@ -81,6 +81,94 @@ body.fieldwork-page .fw-return {color:#dedede;border-color:#a5a5a5}
 body.fieldwork-page .fw-window {border-color:#67696d;box-shadow:0 26px 65px rgba(0,0,0,.26)}
 @media(max-width:700px) {body[data-page="projects"].fieldwork-page .site-nav.is-open{background:#2a2b2d}}
 @media(prefers-reduced-motion:reduce) {body.fieldwork-page::before{animation:none;transform:none}}
+
+/* Fieldwork's embedded desktop preview. Keep the surrounding portfolio intact. */
+.fw-window {
+  --fw-ink:#272925; --fw-muted:#656860; --fw-line:#d9d9d2; --fw-green:#495e47; --fw-soft:#e8eae2;
+  background:#f6f5f1; color:var(--fw-ink); font-size:13px; line-height:1.5;
+  border-radius:6px;
+}
+.fw-window .fw-top {background:#faf9f6;padding:18px 24px 12px}
+.fw-window .fw-brand {font-size:22px;gap:7px}
+.fw-window .fw-mark {width:17px;height:17px}
+.fw-window .fw-status {font-size:11px;color:var(--fw-muted)}
+.fw-window .fw-status:before {display:none}
+.fw-window .fw-tabs {background:#faf9f6;gap:30px;padding:0 24px}
+.fw-window .fw-tab {min-height:43px;padding:10px 0 11px;font-size:13px!important;font-weight:500}
+.fw-window .fw-tab[aria-selected="true"] {font-weight:650}
+.fw-window .fw-tab[aria-selected="true"]:after {height:2px;background:var(--fw-ink)}
+.fw-window .fw-tab:focus-visible {outline-offset:-3px}
+.fw-window .fw-panel {background:#f6f5f1;min-height:425px;padding:27px 30px 30px}
+.fw-window .fw-panel-heading {margin-bottom:25px;align-items:center}
+.fw-window .fw-panel h2 {font:500 29px/1.14 var(--fieldwork-font);letter-spacing:-.055em;margin:0}
+.fw-window .fw-overline {font:500 11px/1.5 var(--sans);text-transform:none;letter-spacing:0}
+.fw-window .fw-panel-heading .fw-overline {margin-top:5px}
+.fw-window .fw-summary {font-size:12px;color:var(--fw-muted);font-variant-numeric:tabular-nums}
+.fw-window .fw-grid,.fw-window .fw-calendar,.fw-window .fw-todo-grid,.fw-window .fw-files-layout,.fw-window .fw-agent-layout {gap:25px}
+.fw-window .fw-card {background:transparent;border:0;border-radius:0;padding:0}
+.fw-window .fw-grid>.fw-card+ .fw-card,.fw-window .fw-calendar>.fw-card+ .fw-card,.fw-window .fw-todo-grid>.fw-card+ .fw-card,.fw-window .fw-files-layout>.fw-card,.fw-window .fw-agent-layout>.fw-card+ .fw-card {border-left:1px solid var(--fw-line);padding-left:25px}
+.fw-window .fw-card-title {font-size:13px;font-weight:650;margin:0 0 12px}
+.fw-window .fw-card-title span {font-size:11px}
+.fw-window .fw-item {gap:12px;padding:11px 0;border-color:var(--fw-line);min-height:49px}
+.fw-window .fw-item:last-child {padding-bottom:11px}
+.fw-window .fw-time {font-size:11px;min-width:63px;font-variant-numeric:tabular-nums}
+.fw-window .fw-item-body strong {font-size:13px;line-height:1.4;font-weight:550}
+.fw-window .fw-item-body small {font-size:11px;margin-top:2px}
+.fw-window .fw-check,.fw-window .fw-reminder input {accent-color:var(--fw-green);width:17px;height:17px}
+.fw-window .fw-task:hover {background:#eeeee8}
+.fw-window .fw-task:has(input:checked) strong {color:#73776f}
+.fw-window .fw-reminder {margin-top:13px;padding-top:13px;font-size:12px;min-height:40px}
+.fw-window .fw-progress {font-size:12px;padding-top:12px;margin-top:4px}
+.fw-window .fw-track {height:3px;background:#dddfd6;border-radius:0}
+.fw-window .fw-track i {background:#697d61;border-radius:0}
+.fw-window .fw-control {min-height:33px;border-color:#cfcfc8;background:#faf9f6;color:var(--fw-ink);border-radius:3px;padding:5px 9px}
+.fw-window .fw-control:hover {background:#eaeae4}
+.fw-window .fw-monthbar {margin-bottom:12px}
+.fw-window .fw-monthbar strong {font-size:14px}
+.fw-window .fw-month-controls button {min-width:34px;font-size:18px!important;line-height:1}
+.fw-window .fw-calendar-grid {gap:3px}
+.fw-window .fw-weekday {font-size:11px;padding:5px 0}
+.fw-window .fw-date {min-height:37px;border-radius:3px;font-size:13px!important;color:var(--fw-ink);font-variant-numeric:tabular-nums}
+.fw-window .fw-date:hover {background:#e8e9e2}
+.fw-window .fw-date[aria-pressed="true"] {background:#dce3d7;color:#354930}
+.fw-window .fw-date.is-today {box-shadow:inset 0 0 0 1px #8a9784}
+.fw-window .fw-project-row {padding:12px 0;border-color:var(--fw-line)}
+.fw-window .fw-project-row strong {font-size:13px}
+.fw-window .fw-project-row small {font-size:11px;font-variant-numeric:tabular-nums}
+.fw-window .fw-file-list,.fw-window .fw-agent-list {display:grid;gap:0;align-content:start}
+.fw-window .fw-file-list {border-top:1px solid var(--fw-line)}
+.fw-window .fw-file,.fw-window .fw-agent {background:transparent;border:0;border-bottom:1px solid var(--fw-line);border-radius:0;min-height:51px;padding:10px 9px;text-align:left;transition:background .15s}
+.fw-window .fw-file:hover,.fw-window .fw-agent:hover {background:#eeeee8}
+.fw-window .fw-file[aria-pressed="true"],.fw-window .fw-agent[aria-pressed="true"] {background:#e2e7dc;box-shadow:inset 2px 0 var(--fw-green)}
+.fw-window .fw-file svg {width:19px;height:19px;stroke:#626f5e}
+.fw-window .fw-file strong,.fw-window .fw-agent strong {font-size:13px;font-weight:550}
+.fw-window .fw-file small,.fw-window .fw-agent small {font-size:11px}
+.fw-window .fw-breadcrumb {margin-bottom:14px;font-size:12px}
+.fw-window .fw-file-title {font:500 21px/1.2 var(--fieldwork-font);letter-spacing:-.045em;margin:5px 0 12px}
+.fw-window .fw-file-preview {font-size:13px;line-height:1.65;color:var(--fw-muted)}
+.fw-window .fw-agent-layout {grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}
+.fw-window .fw-agent-list {grid-template-columns:1fr;border-top:1px solid var(--fw-line)}
+.fw-window .fw-agent {justify-content:space-between;gap:8px;min-height:39px;padding:7px 9px}
+.fw-window .fw-agent small {text-align:right}
+.fw-window .fw-agent-detail .fw-agent-role {font-size:12px;margin-bottom:16px}
+.fw-window .fw-agent-example {margin-top:20px;padding-top:15px}
+.fw-window .fw-agent-example p {font-size:13px;line-height:1.6}
+.fw-window .fw-panel.fw-enter>* {animation-duration:.24s;animation-delay:0s}
+.fw-window .fw-panel.fw-enter>*:nth-child(2) {animation-delay:25ms}
+@media(max-width:700px){
+  .fw-window .fw-top {padding:14px 12px 8px}
+  .fw-window .fw-tabs {gap:8px;justify-content:space-between;padding:0 12px}
+  .fw-window .fw-tab {font-size:11px!important;min-height:44px;padding:10px 0}
+  .fw-window .fw-panel {min-height:0;padding:22px 16px 24px}
+  .fw-window .fw-panel-heading {margin-bottom:20px}
+  .fw-window .fw-panel h2 {font-size:26px}
+  .fw-window .fw-grid,.fw-window .fw-calendar,.fw-window .fw-todo-grid,.fw-window .fw-files-layout,.fw-window .fw-agent-layout {grid-template-columns:1fr;gap:22px}
+  .fw-window .fw-grid>.fw-card+ .fw-card,.fw-window .fw-calendar>.fw-card+ .fw-card,.fw-window .fw-todo-grid>.fw-card+ .fw-card,.fw-window .fw-files-layout>.fw-card,.fw-window .fw-agent-layout>.fw-card+ .fw-card {border-left:0;border-top:1px solid var(--fw-line);padding-left:0;padding-top:20px}
+  .fw-window .fw-date {min-height:40px}
+  .fw-window .fw-agent {min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.fw-window .fw-panel.fw-enter>*{animation:none!important}.fw-window *{transition:none!important}}
+
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&amp;display=swap">
@@ -95,7 +183,7 @@ body.fieldwork-page .fw-window {border-color:#67696d;box-shadow:0 26px 65px rgba
   <main id="content" class="fieldwork-content" tabindex="-1">
     <div class="fw-heading"><a class="fw-return" href="/work.html">← Projects</a><h1 class="fw-wordmark">Fieldwork</h1><p class="fw-description">I built Fieldwork as a personal project manager for my own use. It runs locally on my desktop, so the interactive preview below shows how it looks and functions.</p></div>
     <section class="fw-window" aria-label="Fieldwork interactive preview">
-      <div class="fw-top"><div class="fw-brand"><svg class="fw-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 25V3h22M3 10h15M3 17h8M11 25V3M18 10V3" stroke="currentColor" stroke-width="1.35"/></svg><span class="fw-wordmark">Fieldwork</span></div><span class="fw-status">Sample workspace</span></div>
+      <div class="fw-top"><div class="fw-brand"><svg class="fw-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 25V3h22M3 10h15M3 17h8M11 25V3M18 10V3" stroke="currentColor" stroke-width="1.35"/></svg><span class="fw-wordmark">Fieldwork</span></div><span class="fw-status">Demo workspace</span></div>
       <div class="fw-tabs" role="tablist" aria-label="Workspace views">
         <button class="fw-tab" id="tab-day" role="tab" aria-selected="true" aria-controls="workspace-panel" data-view="day" type="button">Your Day</button>
         <button class="fw-tab" id="tab-calendar" role="tab" aria-selected="false" aria-controls="workspace-panel" data-view="calendar" tabindex="-1" type="button">Calendar</button>
@@ -104,8 +192,8 @@ body.fieldwork-page .fw-window {border-color:#67696d;box-shadow:0 26px 65px rgba
         <button class="fw-tab" id="tab-agents" role="tab" aria-selected="false" aria-controls="workspace-panel" data-view="agents" tabindex="-1" type="button">Agents</button>
       </div>
       <div class="fw-panel fw-enter" id="workspace-panel" role="tabpanel" aria-labelledby="tab-day" tabindex="0">
-        <div class="fw-panel-heading"><div><div class="fw-overline">Tuesday, December 8</div><h2>Your Day</h2><p class="fw-sub">A little clarity for the day ahead.</p></div><span class="fw-summary">3 events · 3 open tasks</span></div>
-        <div class="fw-grid"><div class="fw-card"><div class="fw-card-title">Today's calendar</div><div class="fw-item"><span class="fw-time">9:00</span><div class="fw-item-body"><strong>Weekly planning</strong><small>Personal · 30 min</small></div></div><div class="fw-item"><span class="fw-time">11:30</span><div class="fw-item-body"><strong>Design review</strong><small>Studio · 45 min</small></div></div><div class="fw-item"><span class="fw-time">3:00</span><div class="fw-item-body"><strong>Reading hour</strong><small>Personal · 1 hour</small></div></div></div><div class="fw-card"><div class="fw-card-title">Your tasks</div><p class="fw-sub">Loading interactive preview…</p></div></div>
+        <div class="fw-panel-heading"><div><h2>Your Day</h2><div class="fw-overline">Tuesday, December 8</div></div><span class="fw-summary">3 events · 3 open tasks</span></div>
+        <div class="fw-grid"><div class="fw-card"><div class="fw-card-title">Today's calendar</div><div class="fw-item"><span class="fw-time">9:00</span><div class="fw-item-body"><strong>Weekly planning</strong><small>Personal · 30 min</small></div></div><div class="fw-item"><span class="fw-time">11:30</span><div class="fw-item-body"><strong>Design review</strong><small>Studio · 45 min</small></div></div><div class="fw-item"><span class="fw-time">3:00</span><div class="fw-item-body"><strong>Reading hour</strong><small>Personal · 1 hour</small></div></div></div><div class="fw-card"><div class="fw-card-title">Tasks</div><div class="fw-item"><div class="fw-item-body"><strong>Outline next issue</strong><small>Studio · Due today</small></div></div><div class="fw-item"><div class="fw-item-body"><strong>Review photo selects</strong><small>Studio · Due today</small></div></div><div class="fw-item"><div class="fw-item-body"><strong>Organize reading notes</strong><small>Reading · Due today</small></div></div></div></div>
       </div>
     </section>
     <div class="fw-caption"><span>Interactive product preview using sample data</span><span>In development · 2026</span></div>
@@ -120,7 +208,7 @@ const dateFormat=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',da
 const monthFormat=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'});
 const today='2026-12-08';
 const events={
-'2026-12-04':[['10:00','Project kickoff','Studio · 30 min']],
+'2026-12-04':[['10:00 AM','Project kickoff','Studio · 30 min']],
 '2026-12-08':[['9:00 AM','Weekly planning','Personal · 30 min'],['11:30 AM','Design review','Studio · 45 min'],['3:00 PM','Reading hour','Personal · 1 hour']],
 '2026-12-10':[['2:00 PM','Review references','Studio · 30 min']],
 '2026-12-12':[['10:00 AM','Weekend photography','Personal · 2 hours']],
@@ -137,15 +225,15 @@ const bellIcon=svg('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 20h
 const dateFromKey=k=>new Date(...k.split('-').map((n,i)=>Number(n)-(i===1?1:0)));
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const itemList=k=>(events[k]||[]).map(e=>`<div class="fw-item"><span class="fw-time">${e[0]}</span><div class="fw-item-body"><strong>${e[1]}</strong><small>${e[2]}</small></div></div>`).join('')||'<p class="fw-empty">Nothing scheduled for this day.</p>';
-const taskList=items=>items.map(t=>`<label class="fw-item fw-task"><input class="fw-check" type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span class="fw-item-body"><strong>${t.title}</strong><small>${t.project} · ${t.detail}</small></span></label>`).join('');
+const taskList=items=>items.map(t=>`<label class="fw-item fw-task"><input class="fw-check" type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span class="fw-item-body"><strong>${t.title}</strong><small>${t.project} · ${t.done?'Completed':t.detail.startsWith('Completed')?(t.detail==='Completed today'?'Due today':'Open'):t.detail}</small></span></label>`).join('');
 const progress=items=>{const count=items.filter(t=>t.done).length;return {count,total:items.length,percent:items.length?100*count/items.length:0}};
 const bar=p=>`<div class="fw-track" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="${p.total}" aria-valuenow="${p.count}"><i style="width:${p.percent}%"></i></div>`;
-const heading=(over,title,desc,extra='')=>`<div class="fw-panel-heading"><div><div class="fw-overline">${over}</div><h2>${title}</h2><p class="fw-sub">${desc}</p></div>${extra}</div>`;
-const renderDay=()=>{const items=tasks.filter(t=>t.detail==='Due today'||t.detail==='Completed today'),p=progress(items);return heading('Tuesday, December 8','Your Day','A little clarity for the day ahead.',`<span class="fw-summary">3 events · ${p.total-p.count} open tasks</span>`)+`<div class="fw-grid"><div class="fw-card"><div class="fw-card-title">Today's calendar <span>Tuesday</span></div>${itemList(today)}<label class="fw-reminder">${bellIcon}<span>5:00 PM · Review tomorrow's plan</span><input type="checkbox" aria-label="Mark reminder complete" data-reminder ${reminded?'checked':''}></label></div><div class="fw-card"><div class="fw-card-title">Your tasks <span>${p.count}/${p.total} complete</span></div>${taskList(items)}<div class="fw-progress">Daily progress${bar(p)}</div></div></div>`};
-const renderCalendar=()=>{const year=month.getFullYear(),m=month.getMonth(),first=new Date(year,m,1).getDay(),days=new Date(year,m+1,0).getDate();let cells=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<div class="fw-weekday">${d}</div>`).join('')+'<span></span>'.repeat(first);for(let day=1;day<=days;day++){const d=new Date(year,m,day),k=key(d);cells+=`<button type="button" class="fw-date ${events[k]?'has-event':''} ${k===today?'is-today':''}" data-date="${k}" aria-label="${dateFormat.format(d)}${events[k]?`, ${events[k].length} events`:''}" aria-pressed="${k===selected}">${day}</button>`}return heading('Schedule','Calendar','Select a date to see what is planned.',`<button class="fw-control" type="button" data-month="today">Today</button>`)+`<div class="fw-calendar"><div class="fw-card"><div class="fw-monthbar"><strong>${monthFormat.format(month)}</strong><div class="fw-month-controls"><button type="button" class="fw-control" data-month="prev" aria-label="Previous month">‹</button><button type="button" class="fw-control" data-month="next" aria-label="Next month">›</button></div></div><div class="fw-calendar-grid">${cells}</div></div><div class="fw-card"><div class="fw-card-title">${dateFormat.format(dateFromKey(selected))}</div>${itemList(selected)}</div></div>`};
-const renderTodo=()=>{const items=filter==='All projects'?tasks:tasks.filter(t=>t.project===filter);const p=progress(items);const groups=['Studio','Reading','Personal'].map(name=>{const p=progress(tasks.filter(t=>t.project===name));return `<div class="fw-project-row"><strong>${name}</strong><small>${p.count}/${p.total}</small>${bar(p)}</div>`}).join('');return heading('Projects & reminders','To Do','Keep track of the work you want to finish.',`<label class="fw-project-filter">Project <select class="fw-control" id="fw-filter">${['All projects','Studio','Reading','Personal'].map(n=>`<option ${n===filter?'selected':''}>${n}</option>`).join('')}</select></label>`)+`<div class="fw-todo-grid"><div class="fw-card"><div class="fw-card-title">Tasks <span>${p.count}/${p.total} complete</span></div>${taskList(items)}</div><div class="fw-card"><div class="fw-card-title">Projects</div>${groups}<label class="fw-reminder">${bellIcon}<span>Review tomorrow's plan</span><input type="checkbox" aria-label="Mark reminder complete" data-reminder ${reminded?'checked':''}></label></div></div>`};
-const renderFiles=()=>heading('Workspace library','Files','Browse example folders, documents and notes.')+`<div class="fw-breadcrumb">${folder==='Files'?'All folders':`<button type="button" data-folder="Files">Files</button><span aria-hidden="true">/</span><span>${folder}</span>`}</div><div class="fw-files-layout"><div class="fw-file-list">${folders[folder].map((f,i)=>`<button type="button" class="fw-file" ${f.folder?`data-folder="${f.name}"`:`data-file="${i}"`} ${!f.folder?`aria-pressed="${file===i}"`:''}>${f.folder?folderIcon:fileIcon}<span><strong>${f.name}</strong><small>${f.count||f.type}</small></span><span class="fw-arrow" aria-hidden="true">›</span></button>`).join('')}</div><div class="fw-card"><div class="fw-overline">${file===null?'Preview':folders[folder][file].type}</div>${file===null?'<p class="fw-file-title">Keep things together.</p><p class="fw-file-preview">Open a folder and select a file to view its contents.</p>':`<p class="fw-file-title">${folders[folder][file].name}</p><p class="fw-file-preview">${folders[folder][file].body}</p>`}</div></div>`;
-const renderAgents=()=>{const a=agents.find(x=>x.name===chosenAgent);return heading('Collaborators','Agents','Explore the roles of a small team of specialized assistants.', '<span class="fw-summary">7 example agents</span>')+`<div class="fw-agent-layout"><div class="fw-card"><div class="fw-card-title">Your team</div><div class="fw-agent-list">${agents.map(x=>`<button type="button" class="fw-agent" data-agent="${x.name}" aria-pressed="${x.name===chosenAgent}"><span class="fw-agent-avatar">${x.name[0]}</span><span><strong>${x.name}</strong><small>${x.role}</small></span></button>`).join('')}</div></div><div class="fw-card fw-agent-detail"><div class="fw-overline">Agent profile</div><p class="fw-file-title">${a.name}</p><p class="fw-agent-role">${a.role}</p><p class="fw-file-preview">${a.desc}</p><div class="fw-agent-example"><div class="fw-overline">Example assignment</div><p>${a.example}</p></div><p class="fw-sub" style="margin-top:16px;font-size:10px">Illustrative only. No live AI connection.</p></div></div>`};
+const heading=(over,title,extra='')=>`<div class="fw-panel-heading"><div><h2>${title}</h2>${over?`<div class="fw-overline">${over}</div>`:''}</div>${extra}</div>`;
+const renderDay=()=>{const items=tasks.filter(t=>t.detail==='Due today'||t.detail==='Completed today'),p=progress(items);return heading('Tuesday, December 8','Your Day',`<span class="fw-summary">3 events · ${p.total-p.count} open tasks</span>`)+`<div class="fw-grid"><div class="fw-card"><div class="fw-card-title">Schedule</div>${itemList(today)}<label class="fw-reminder">${bellIcon}<span>5:00 PM · Review tomorrow's plan</span><input type="checkbox" aria-label="Mark reminder complete" data-reminder ${reminded?'checked':''}></label></div><div class="fw-card"><div class="fw-card-title">Tasks <span>${p.count}/${p.total} complete</span></div>${taskList(items)}<div class="fw-progress">${bar(p)}</div></div></div>`};
+const renderCalendar=()=>{const year=month.getFullYear(),m=month.getMonth(),first=new Date(year,m,1).getDay(),days=new Date(year,m+1,0).getDate();let cells=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<div class="fw-weekday">${d}</div>`).join('')+'<span></span>'.repeat(first);for(let day=1;day<=days;day++){const d=new Date(year,m,day),k=key(d);cells+=`<button type="button" class="fw-date ${events[k]?'has-event':''} ${k===today?'is-today':''}" data-date="${k}" aria-label="${dateFormat.format(d)}${events[k]?`, ${events[k].length} events`:''}" aria-pressed="${k===selected}">${day}</button>`}return heading('','Calendar',`<button class="fw-control" type="button" data-month="today">Today</button>`)+`<div class="fw-calendar"><div class="fw-card"><div class="fw-monthbar"><strong>${monthFormat.format(month)}</strong><div class="fw-month-controls"><button type="button" class="fw-control" data-month="prev" aria-label="Previous month">‹</button><button type="button" class="fw-control" data-month="next" aria-label="Next month">›</button></div></div><div class="fw-calendar-grid">${cells}</div></div><div class="fw-card"><div class="fw-card-title">${dateFormat.format(dateFromKey(selected))}</div>${itemList(selected)}</div></div>`};
+const renderTodo=()=>{const items=filter==='All projects'?tasks:tasks.filter(t=>t.project===filter);const p=progress(items);const groups=['Studio','Reading','Personal'].map(name=>{const p=progress(tasks.filter(t=>t.project===name));return `<div class="fw-project-row"><strong>${name}</strong><small>${p.count}/${p.total}</small>${bar(p)}</div>`}).join('');return heading('','To Do',`<label class="fw-project-filter">Project <select class="fw-control" id="fw-filter">${['All projects','Studio','Reading','Personal'].map(n=>`<option ${n===filter?'selected':''}>${n}</option>`).join('')}</select></label>`)+`<div class="fw-todo-grid"><div class="fw-card"><div class="fw-card-title">Tasks <span>${p.count}/${p.total} complete</span></div>${taskList(items)}</div><div class="fw-card"><div class="fw-card-title">Projects</div>${groups}<label class="fw-reminder">${bellIcon}<span>Review tomorrow's plan</span><input type="checkbox" aria-label="Mark reminder complete" data-reminder ${reminded?'checked':''}></label></div></div>`};
+const renderFiles=()=>heading('','Files')+`<div class="fw-breadcrumb">${folder==='Files'?'All folders':`<button type="button" data-folder="Files">Files</button><span aria-hidden="true">/</span><span>${folder}</span>`}</div><div class="fw-files-layout"><div class="fw-file-list">${folders[folder].map((f,i)=>`<button type="button" class="fw-file" ${f.folder?`data-folder="${f.name}"`:`data-file="${i}"`} ${!f.folder?`aria-pressed="${file===i}"`:''}>${f.folder?folderIcon:fileIcon}<span><strong>${f.name}</strong><small>${f.count||f.type}</small></span><span class="fw-arrow" aria-hidden="true">›</span></button>`).join('')}</div><div class="fw-card"><div class="fw-overline">${file===null?'Preview':folders[folder][file].type}</div>${file===null?'<p class="fw-file-preview">Select a file to preview it.</p>':`<p class="fw-file-title">${folders[folder][file].name}</p><p class="fw-file-preview">${folders[folder][file].body}</p>`}</div></div>`;
+const renderAgents=()=>{const a=agents.find(x=>x.name===chosenAgent);return heading('','Agents', '<span class="fw-summary">7 agents</span>')+`<div class="fw-agent-layout"><div class="fw-card"><div class="fw-card-title">Team</div><div class="fw-agent-list">${agents.map(x=>`<button type="button" class="fw-agent" data-agent="${x.name}" aria-pressed="${x.name===chosenAgent}"><strong>${x.name}</strong><small>${x.role}</small></button>`).join('')}</div></div><div class="fw-card fw-agent-detail"><p class="fw-file-title">${a.name}</p><p class="fw-agent-role">${a.role}</p><p class="fw-file-preview">${a.desc}</p><div class="fw-agent-example"><div class="fw-overline">Example assignment</div><p>${a.example}</p></div><p class="fw-sub" style="margin-top:16px;font-size:11px">Sample profile · No live AI connection</p></div></div>`};
 const renderers={day:renderDay,calendar:renderCalendar,todo:renderTodo,files:renderFiles,agents:renderAgents};
 function render(animate=false,focusSelector=null){panel.classList.remove('fw-enter');panel.innerHTML=renderers[active]();if(animate){void panel.offsetWidth;panel.classList.add('fw-enter')}if(focusSelector)panel.querySelector(focusSelector)?.focus({preventScroll:true})}
 function activate(view,focus=false){active=view;tabs.forEach(t=>{const on=t.dataset.view===view;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on){panel.setAttribute('aria-labelledby',t.id);if(focus)t.focus()}});render(true)}
