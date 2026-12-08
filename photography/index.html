@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photography | Elias Espinosa</title>
   <meta name="description" content="Photography by Elias Espinosa.">
-  <meta name="theme-color" content="#222325">
+  <meta name="theme-color" content="#292929">
   <link rel="canonical" href="https://www.eliasmespinosa.com/photography/">
   <link rel="icon" href="/assets/ee-favicon.svg?v=20261021-3" type="image/svg+xml">
   <meta property="og:title" content="Photography | Elias Espinosa">
@@ -17,8 +17,8 @@
   <link rel="stylesheet" href="/assets/inner.css?v=20261126-2">
   <script defer src="/assets/script.js?v=20261126-3"></script>
   <link rel="stylesheet" href="/assets/editorial.css?v=20261208-12">
-  <link rel="stylesheet" href="/photography/studio.css?v=20261208-13">
-  <script type="module" src="/photography/gallery.js?v=20261208-13"></script>
+  <link rel="stylesheet" href="/photography/studio.css?v=20261208-14">
+  <script type="module" src="/photography/gallery.js?v=20261208-14"></script>
 </head>
 <body data-page="photography" class="photography-archive">
   <a class="skip" href="#content">Skip to content</a>
@@ -33,29 +33,36 @@
   <main id="content" class="photo-main" tabindex="-1">
     <section class="photo-intro wrap">
       <a class="photo-back" href="/photography/" hidden><span aria-hidden="true">←</span> All collections</a>
-      <h1 id="collection-title">Photography</h1>
+      <h1 id="collection-title" tabindex="-1">Photography</h1>
       <p id="collection-subtitle" class="photo-coming-soon" hidden>Coming soon.</p>
     </section>
-    <section id="photo-feature" class="photo-feature" aria-label="Featured photographs" hidden>
-      <div class="photo-feature-image"><img id="photo-carousel-image" alt=""></div>
-      <div class="photo-feature-bar wrap">
-        <span id="photo-feature-caption"></span>
-        <div id="photo-carousel-controls" class="photo-feature-controls" aria-label="Featured photograph controls">
-          <button id="photo-prev" type="button" aria-label="Previous featured photograph">←</button>
-          <span id="photo-count" aria-live="polite"></span>
-          <button id="photo-next" type="button" aria-label="Next featured photograph">→</button>
-        </div>
+    <p id="status" class="photo-status wrap" role="status">Loading collections…</p>
+    <section id="collection-hub" class="collection-hub" aria-label="Browse collections" hidden>
+      <div id="hub-stage" class="hub-stage" aria-label="Collection carousel">
+        <div id="hub-track" class="hub-track"></div>
       </div>
-    </section>
-    <section class="photo-archive wrap" aria-label="Photography collections">
-      <div class="photo-archive-bar">
-        <span id="archive-label">Collections</span>
+      <div class="hub-focus wrap" aria-label="Collection navigation">
+        <button id="hub-prev" class="hub-step" type="button" aria-label="Previous collection">←</button>
+        <span id="hub-position" class="hub-position" aria-live="polite"></span>
+        <button id="hub-next" class="hub-step" type="button" aria-label="Next collection">→</button>
+      </div>
+      <details class="hub-directory wrap">
+        <summary>Collection index</summary>
+        <nav id="hub-index" class="hub-index" aria-label="Collection index"></nav>
+      </details>
+      <div class="hub-admin wrap">
+        <span id="hub-total"></span>
         <a href="/photography/admin/" class="photo-studio-link">Manage photos &amp; folders <span aria-hidden="true">↗</span></a>
       </div>
-      <p id="status" class="photo-status" role="status">Loading collections…</p>
-      <div id="collections" class="photo-contact-sheet"></div>
-      <noscript><p class="photo-status">Enable JavaScript to browse the photography archive.</p></noscript>
     </section>
+    <section id="photo-archive" class="photo-archive wrap" aria-label="Collection photographs" hidden>
+      <div class="photo-archive-bar">
+        <span id="archive-label">Photographs</span>
+        <a href="/photography/admin/" class="photo-studio-link">Manage photos &amp; folders <span aria-hidden="true">↗</span></a>
+      </div>
+      <div id="collections" class="photo-images"></div>
+    </section>
+    <noscript><p class="photo-status">Enable JavaScript to browse the photography archive.</p></noscript>
     <dialog id="viewer" class="photo-viewer" aria-label="Photograph">
       <div class="photo-viewer-bar">
         <span id="viewer-count" aria-live="polite"></span>

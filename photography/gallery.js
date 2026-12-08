@@ -33,87 +33,170 @@ function photosQuery(id,limit='') {
   return db('photo_images','select=id,path,caption,project_id,position&project_id=eq.'+
     encodeURIComponent(id)+'&order=position.asc,id.asc'+limit);
 }
-function applyImage(img,src) {
-  return new Promise((resolve,reject)=>{
-    const preload = new Image();
-    preload.onload = ()=>resolve(src);
-    preload.onerror = reject;
-    preload.src = src;
-  });
-}
+// The hub is driven entirely by the published collection records, not fixed slots.
+const hub = document.querySelector('#collection-hub');
+const track = document.querySelector('#hub-track');
+const indexNav = document.querySelector('#hub-index');
+const stage = document.querySelector('#hub-stage');
+const archive = document.querySelector('#photo-archive');
+const backLink = document.querySelector('.photo-back');
+const previous = document.querySelector('#hub-prev');
+const next = document.querySelector('#hub-next');
+let records = [], selected = 0, routeVersion = 0;
 
-function album(p,i) {
-  const a = el('a','','photo-album');
-  a.href = '/photography/?project='+encodeURIComponent(p.id);
-  a.style.setProperty('--album-delay', Math.min(i, 8)*55+'ms');
-  const cover = el('div','','photo-album-cover');
-  const number = el('span',String(i+1).padStart(2,'0'),'photo-album-number');
-  number.setAttribute('aria-hidden','true');
-  const placeholder = el('span','Photographs coming soon','photo-placeholder');
-  cover.append(number,placeholder);
-  const caption = el('div','','photo-album-caption');
-  const arrow = el('span','↗','photo-album-arrow');
-  arrow.setAttribute('aria-hidden','true');
-  caption.append(el('h2',p.title),arrow);
-  const date = formattedDate(p);
-  if(date) caption.append(el('span',date,'photo-album-date'));
-  a.append(cover,caption);
-  grid.append(a);
-  return {p,cover,placeholder};
+function folderHref(id) { return '/photography/?project='+encodeURIComponent(id); }
+function makeCard(project,i) {
+  const card = el('button','','hub-card');
+  card.type='button';
+  const paper = el('span','','hub-card-paper');
+  const overlay = el('span','','hub-card-label');
+  const date = formattedDate(project);
+  const state = el('span',date ? date+' · Coming soon' : 'Coming soon','hub-card-state');
+  overlay.append(el('span',project.title,'hub-card-wordmark'),state);
+  card.append(paper,overlay);
+  card.onclick=()=>navigate(project.id);
+  const tab = el('button',project.title);
+  tab.type='button';
+  tab.onclick=()=>select(i);
+  track.append(card);
+  indexNav.append(tab);
+  return {project,card,tab,state,coverPromise:null};
 }
-
-async function loadCover(record) {
-  let photos;
-  try { photos = await photosQuery(record.p.id,'&limit=1'); }
-  catch { record.placeholder.textContent='Preview unavailable'; return null; }
-  const photo = photos[0];
-  if (!photo) return null;
-  try {
-    const img = el('img');
-    img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.addEventListener('load',()=>record.cover.classList.add('has-photo'),{once:true});
-    img.addEventListener('error',()=>{img.remove();record.placeholder.textContent='Preview unavailable';},{once:true});
-    img.src = await srcFor(photo.path);
-    record.cover.prepend(img);
-  } catch { record.placeholder.textContent='Preview unavailable'; }
-  return photo;
-}
-
-async function loadCarousel(projects) {
-  if(!projects.length) return;
-  const ids = encodeURIComponent('('+projects.map(p=>p.id).join(',')+')');
-  const items = await db('photo_images','select=id,path,caption,project_id,position&project_id=in.'+ids+'&order=position.asc,id.asc&limit=24');
-  if(!items.length) return;
-  const feature = document.querySelector('#photo-feature');
-  const image = document.querySelector('#photo-carousel-image');
-  const caption = document.querySelector('#photo-feature-caption');
-  const controls = document.querySelector('#photo-carousel-controls');
-  const count = document.querySelector('#photo-count');
-  let index = 0, version = 0;
-  async function show(next) {
-    const current = ++version;
-    index = (next+items.length)%items.length;
-    const slide = items[index], project = projects.find(p=>p.id===slide.project_id);
+function loadCover(record) {
+  if(record.coverPromise) return record.coverPromise;
+  record.coverPromise=(async()=>{
     try {
-      const src = await applyImage(image,await srcFor(slide.path));
-      if(current!==version) return;
-      image.src=src;
-      image.alt=slide.caption||project?.title||'Featured photograph';
-      caption.textContent=project?.title||'';
-      feature.hidden=false;
-      controls.hidden=items.length<2;
-      count.textContent=String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
-      image.classList.remove('is-changing');
-      if(!motion.matches){void image.offsetWidth;image.classList.add('is-changing');}
-    } catch {
-      if(current===version && feature.hidden && next===0 && items.length>1) await show(1);
-    }
+      const photos=await photosQuery(record.project.id,'&limit=1');
+      if(!photos.length) return;
+      const img=el('img');
+      img.alt='';
+      img.decoding='async';
+      img.addEventListener('load',()=>{record.card.classList.add('has-photo');record.state.textContent=formattedDate(record.project);},{once:true});
+      img.addEventListener('error',()=>{img.remove();record.state.textContent='Preview unavailable';},{once:true});
+      img.src=await srcFor(photos[0].path);
+      record.card.prepend(img);
+    } catch { record.state.textContent='Preview unavailable'; }
+  })();
+  return record.coverPromise;
+}
+function select(index) {
+  const n=records.length;
+  if(!n) return;
+  selected=(index+n)%n;
+  const active=records[selected];
+  // Only the active album and its immediate neighbors receive a visible position.
+  for(let i=0;i<n;i++){
+    const record=records[i];
+    let offset=i-selected;
+    if(n>2 && offset>n/2) offset-=n;
+    if(n>2 && offset< -n/2) offset+=n;
+    const isActive=i===selected, isNear=Math.abs(offset)<=1;
+    record.card.style.setProperty('--offset',String(Math.max(-2,Math.min(2,offset))));
+    record.card.style.zIndex=String(isActive?3:isNear?2:1);
+    record.card.classList.toggle('is-active',isActive);
+    record.card.classList.toggle('is-near',isNear);
+    record.card.tabIndex=isNear?0:-1;
+    record.card.setAttribute('aria-hidden',String(!isNear));
+    record.card.setAttribute('aria-label','Open '+record.project.title);
+    if(isActive) record.tab.setAttribute('aria-current','true');
+    else record.tab.removeAttribute('aria-current');
+    if(isNear) loadCover(record);
   }
-  document.querySelector('#photo-prev').onclick=()=>show(index-1);
-  document.querySelector('#photo-next').onclick=()=>show(index+1);
-  await show(0);
+  const position=document.querySelector('#hub-position');
+  position.textContent=String(selected+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+  position.setAttribute('aria-label',active.project.title+', collection '+(selected+1)+' of '+n);
+  previous.disabled=next.disabled=n<2;
+
+}
+previous.onclick=()=>select(selected-1);
+next.onclick=()=>select(selected+1);
+hub.addEventListener('keydown',event=>{
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    select(selected+(event.key==='ArrowLeft'?-1:1));
+  }else if(event.key==='Home'||event.key==='End'){
+    event.preventDefault();
+    select(event.key==='Home'?0:records.length-1);
+  }
+});
+let swipeStart=null, suppressClickUntil=0;
+stage.addEventListener('pointerdown',event=>{
+  if(event.button!==0&&event.pointerType!=='touch') return;
+  swipeStart={x:event.clientX,y:event.clientY,id:event.pointerId};
+});
+stage.addEventListener('pointerup',event=>{
+  if(!swipeStart||event.pointerId!==swipeStart.id) return;
+  const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;
+  swipeStart=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){
+    suppressClickUntil=Date.now()+350;
+    select(selected+(dx<0?1:-1));
+  }
+});
+let wheelOffset=0, lastWheel=0;
+stage.addEventListener('wheel',event=>{
+  const dx=event.shiftKey?event.deltaY:event.deltaX;
+  if(!event.shiftKey&&Math.abs(dx)<=Math.abs(event.deltaY)) return;
+  if(!dx) return;
+  event.preventDefault();
+  wheelOffset+=dx;
+  const now=Date.now();
+  if(Math.abs(wheelOffset)>48&&now-lastWheel>450){
+    select(selected+(wheelOffset>0?1:-1));
+    wheelOffset=0;
+    lastWheel=now;
+  }
+},{passive:false});
+stage.addEventListener('pointercancel',()=>{swipeStart=null;});
+stage.addEventListener('click',event=>{
+  if(Date.now()<suppressClickUntil){event.preventDefault();event.stopImmediatePropagation();}
+},true);
+
+function intercept(event,action){
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+  event.preventDefault();
+  action();
+}
+backLink.addEventListener('click',event=>intercept(event,()=>navigate(null)));
+
+function navigate(id) {
+  const destination=id?folderHref(id):'/photography/';
+  history.pushState({},'',destination);
+  renderRoute({scroll:true}).catch(routeError);
+}
+
+function routeError() {
+  status.textContent='Collections unavailable. Please try again later.';
+}
+async function renderRoute({scroll=false}={}) {
+  const version=++routeVersion;
+  swipeStart=null; suppressClickUntil=0; wheelOffset=0;
+  const id=new URLSearchParams(location.search).get('project');
+  if(viewer.open) viewer.close();
+  grid.replaceChildren();
+  gallery=[];
+  status.textContent='';
+  subtitle.hidden=true;
+  if(id){
+    const record=records.find(r=>r.project.id===id);
+    hub.hidden=true;archive.hidden=false;backLink.hidden=false;
+    if(!record){archive.hidden=true;title.textContent='Photography';status.textContent='Collection not found.';return;}
+    selected=records.indexOf(record);
+    if(scroll) window.scrollTo({top:0,behavior:'instant'});
+    await loadCollection(record.project,version);
+    if(scroll&&version===routeVersion) title.focus({preventScroll:true});
+  }else{
+    title.textContent='Photography';
+    document.title='Photography | Elias Espinosa';
+    backLink.hidden=true;archive.hidden=true;
+    hub.hidden=false;
+    stage.hidden=!records.length;
+    document.querySelector('.hub-focus').hidden=!records.length;
+    document.querySelector('.hub-directory').hidden=!records.length;
+    if(!records.length){status.textContent='Collections coming soon.';subtitle.textContent='Coming soon.';subtitle.hidden=false;}
+    else select(selected);
+    if(scroll){window.scrollTo({top:0,behavior:'instant'}); title.focus({preventScroll:true});}
+  }
 }
 
 async function showViewer(index) {
@@ -147,16 +230,17 @@ viewer.addEventListener('keydown',event=>{
 });
 viewer.addEventListener('click',event=>{if(event.target===viewer) viewer.close();});
 
-async function loadCollection(project) {
+async function loadCollection(project,version) {
   title.textContent = project.title;
   document.title = project.title+' | Photography | Elias Espinosa';
   document.querySelector('.photo-back').hidden=false;
   const date=formattedDate(project);
   if(date){subtitle.textContent=date;subtitle.hidden=false;}
   label.textContent='Photographs';
-  grid.classList.remove('photo-contact-sheet');
-  grid.classList.add('photo-images');
-  gallery=await photosQuery(project.id);
+  status.textContent='Loading photographs…';
+  const photos=await photosQuery(project.id);
+  if(version!==routeVersion)return;
+  gallery=photos;
   label.textContent=gallery.length+' '+(gallery.length===1?'photograph':'photographs');
   status.textContent=gallery.length?'':'Photographs coming soon.';
   document.querySelector('#viewer-prev').disabled=gallery.length<2;
@@ -175,6 +259,7 @@ async function loadCollection(project) {
   });
   // Limit concurrent signing so larger albums don't overwhelm the storage API.
   for(let i=0;i<pending.length;i+=8){
+    if(version!==routeVersion)return;
     await Promise.all(pending.slice(i,i+8).map(async ({photo,img,figure,button})=>{
       const unavailable=()=>{button.remove();figure.prepend(el('p','Photograph unavailable','photo-status'));};
       img.addEventListener('error',unavailable,{once:true});
@@ -185,20 +270,16 @@ async function loadCollection(project) {
 
 async function load() {
   if(!configured){status.textContent='Photography is not available yet.';return;}
-  const projects=await db('photo_projects','select=*&published=eq.true&order=project_date.desc.nullslast,created_at.desc');
-  const id=new URLSearchParams(location.search).get('project');
-  if(id){
-    const project=projects.find(x=>x.id===id);
-    if(!project){status.textContent='Collection not found.';document.querySelector('.photo-back').hidden=false;return;}
-    await loadCollection(project);return;
+  // Pagination keeps the index scalable beyond the API's default row limit.
+  const projects=[];
+  for(let offset=0;;offset+=100){
+    const page=await db('photo_projects','select=*&published=eq.true&order=project_date.desc.nullslast,created_at.desc,id.asc&limit=100&offset='+offset);
+    projects.push(...page);
+    if(page.length<100)break;
   }
-  label.textContent=projects.length+' '+(projects.length===1?'collection':'collections');
-  status.textContent=projects.length?'':'Collections coming soon.';
-  if(!projects.length){subtitle.hidden=false;return;}
-  const records=projects.map(album);
-  const covers=await Promise.all(records.map(loadCover));
-  const populated=projects.filter((p,i)=>covers[i]);
-  subtitle.hidden=populated.length>0;
-  if(populated.length) loadCarousel(populated).catch(()=>{});
+  records=projects.map(makeCard);
+  document.querySelector('#hub-total').textContent=records.length+' '+(records.length===1?'collection':'collections');
+  await renderRoute();
+  window.addEventListener('popstate',()=>renderRoute().catch(routeError));
 }
-load().catch(()=>{status.textContent='Collections unavailable. Please try again later.';});
+load().catch(routeError);
