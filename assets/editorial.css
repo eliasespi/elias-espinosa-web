@@ -7,7 +7,7 @@
 }
 body[data-page="home"]{background:#1d2824;color:#f7f5ed}
 .editorial-home{position:relative;min-height:100svh;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:0 var(--gutter)}
-.hero-photograph{position:absolute;inset:0;z-index:-2;background:#26302b url('/assets/home-walking-hq.webp') center 57%/cover no-repeat}
+.hero-photograph{position:absolute;inset:0;z-index:-2;background:#26302b url('/assets/home-walking-final.webp') center 57%/cover no-repeat}
 .editorial-home::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 28%,rgba(0,0,0,.04) 60%,rgba(0,0,0,.30))}
 .editorial-masthead{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:88px;border-bottom:1px solid rgba(255,255,255,.23);color:#fffdf6}
 .editorial-masthead h1{font:400 clamp(26px,3.3vw,44px)/1 var(--serif);letter-spacing:-.065em;white-space:nowrap}
@@ -116,13 +116,12 @@ body[data-page="contact"] .contact-actions{margin-top:clamp(40px,6vw,88px)}
 .photo-coming-soon{margin-top:14px;font:400 15px/1.4 var(--sans);letter-spacing:.015em;color:#fffdf6}
 
 /* Page-specific photographs and the empty photography carousel. */
-/* A matched cinematic grade on both original, unmodified photographs. */
+/* Soft, natural-toned photographs with a light contrast treatment. */
 .hero-photograph,body[data-page="contact"]::before{
- filter:saturate(.60) sepia(.21) brightness(.82) contrast(1.08);
+ filter:saturate(.92) contrast(.98) brightness(1.01);
 }
 .editorial-home::before,body[data-page="contact"]::after{
- background:radial-gradient(ellipse at 50% 45%,transparent 36%,rgba(15,20,16,.27) 100%),
- linear-gradient(180deg,rgba(12,18,15,.48),rgba(26,31,24,.12) 35%,rgba(20,27,22,.16) 65%,rgba(10,16,12,.45));
+ background:linear-gradient(180deg,rgba(16,22,25,.48),rgba(16,22,25,.39) 10%,rgba(16,22,25,.05) 31%,rgba(16,22,25,.04) 66%,rgba(16,22,25,.24));
 }
 .editorial-hero-action{top:84%}
 .editorial-hero-action a{background:rgba(12,18,15,.48)}
