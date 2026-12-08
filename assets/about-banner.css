@@ -94,7 +94,7 @@ body[data-page="about"] .about-banner {
 .about-banner-reel img[src$="portrait-jeep.jpg"] { object-position: 40% center; }
 .about-banner-reel img[src$="forest-portrait.jpg"] { object-position: 48% center; }
 .about-banner.is-animated .about-banner-track {
-  animation: about-photo-reel 96s linear infinite;
+  animation: about-photo-reel 192s linear infinite;
   will-change: transform;
 }
 .about-banner.is-paused .about-banner-track { animation-play-state: paused; }
@@ -108,9 +108,10 @@ body[data-page="about"] .about-banner::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg,
-    #292929 0%, rgba(41,41,41,.5) 15%, rgba(41,41,41,.14) 34%,
-    rgba(41,41,41,.14) 66%, rgba(41,41,41,.5) 85%, #292929 100%);
+  background:
+    linear-gradient(90deg, rgba(41,41,41,.28), transparent 15%, transparent 85%, rgba(41,41,41,.28)),
+    linear-gradient(180deg, #292929 0%, rgba(41,41,41,.7) 14%, rgba(41,41,41,.30) 38%,
+      rgba(41,41,41,.30) 62%, rgba(41,41,41,.7) 86%, #292929 100%);
 }
 .about-banner-pause {
   position: absolute;
@@ -148,7 +149,7 @@ body[data-page="about"] .about-banner::before {
   body[data-page="about"] .about-banner { height: 210px; }
   body[data-page="about"] .about-profile-heading h1 { font-size: clamp(42px, 10vw, 64px); }
   .about-banner-reel img { width: clamp(135px, 38vw, 230px); }
-  .about-banner.is-animated .about-banner-track { animation-duration: 80s; }
+  .about-banner.is-animated .about-banner-track { animation-duration: 160s; }
   .about-banner-pause { bottom: 20px; width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
