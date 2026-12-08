@@ -1,11 +1,68 @@
-/* A slow, continuous photographic contact sheet. */
-body[data-page="about"] .about-banner {
-  background: #303c35;
-  min-height: clamp(220px, 27svh, 280px);
-  padding: 96px 0 26px;
+/* An understated charcoal editorial profile with a photographic footer. */
+html:has(body[data-page="about"]) {
+  background: #292929;
+  color-scheme: dark;
 }
-body[data-page="about"] .about-banner h1 {
-  font-size: clamp(44px, 6vw, 80px);
+body[data-page="about"] {
+  --paper: #292929;
+  --paper-deep: #242424;
+  --ink: #f1efea;
+  --muted: #c6c4bf;
+  --forest: #f1efea;
+  --line: #444444;
+  --line-dark: #505050;
+  background: var(--paper);
+  color: var(--ink);
+}
+body[data-page="about"] .site-header {
+  position: relative;
+  background: var(--paper);
+}
+body[data-page="about"] #content {
+  display: flex;
+  flex-direction: column;
+}
+body[data-page="about"] .about-profile {
+  padding-block: clamp(42px, 5vw, 64px) clamp(42px, 5vw, 64px);
+}
+body[data-page="about"] .about-profile-heading {
+  width: 100%;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+body[data-page="about"] .about-profile-heading h1 {
+  font: 500 clamp(44px, 6vw, 80px)/.98 var(--sans);
+  letter-spacing: -.055em;
+  color: var(--cream);
+}
+body[data-page="about"] .about-profile-text p {
+  color: var(--ink);
+}
+body[data-page="about"] .about-profile-photo {
+  max-width: 460px;
+}
+body[data-page="about"] .site-footer {
+  border-color: rgba(255,255,255,.18);
+}
+body[data-page="about"] .site-footer .brand,
+body[data-page="about"] .site-footer a,
+body[data-page="about"] .site-footer a:hover {
+  color: var(--cream);
+}
+body[data-page="about"] :focus-visible {
+  outline-color: var(--cream);
+}
+body[data-page="about"] .site-nav.is-open {
+  background: var(--paper);
+}
+
+/* Continuous photographic strip blending into the introduction and footer. */
+body[data-page="about"] .about-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--paper);
+  height: clamp(220px, 27svh, 280px);
+  margin-top: auto;
 }
 .about-banner-photos {
   position: absolute;
@@ -46,9 +103,14 @@ body[data-page="about"] .about-banner h1 {
   to { transform: translate3d(-50%,0,0); }
 }
 body[data-page="about"] .about-banner::before {
-  background:
-    linear-gradient(90deg, rgba(12,17,17,.20), transparent 60%),
-    linear-gradient(180deg, rgba(12,17,17,.80), rgba(12,17,17,.51) 38%, rgba(12,17,17,.47) 52%, rgba(12,17,17,.79));
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    #292929 0%, rgba(41,41,41,.5) 15%, rgba(41,41,41,.14) 34%,
+    rgba(41,41,41,.14) 66%, rgba(41,41,41,.5) 85%, #292929 100%);
 }
 .about-banner-pause {
   position: absolute;
@@ -83,8 +145,8 @@ body[data-page="about"] .about-banner::before {
   outline-color: #fffdf6;
 }
 @media (max-width: 800px) {
-  body[data-page="about"] .about-banner { min-height: 210px; padding: 88px 0 20px; }
-  body[data-page="about"] .about-banner h1 { font-size: clamp(42px, 10vw, 64px); }
+  body[data-page="about"] .about-banner { height: 210px; }
+  body[data-page="about"] .about-profile-heading h1 { font-size: clamp(42px, 10vw, 64px); }
   .about-banner-reel img { width: clamp(135px, 38vw, 230px); }
   .about-banner.is-animated .about-banner-track { animation-duration: 80s; }
   .about-banner-pause { bottom: 20px; width: 44px; height: 44px; }
