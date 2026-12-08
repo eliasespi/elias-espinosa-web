@@ -6,7 +6,7 @@
   font-display: swap;
 }
 
-/* A single, centered project entry in the same tonal palette as the other pages. */
+/* A centered project index in the same tonal palette as the other pages. */
 body[data-page="projects"] {
   background: #303c35;
   color: #fffdf6;
@@ -25,7 +25,7 @@ body[data-page="projects"] .project-directory {
   max-width: 100%;
   margin: 0;
 }
-.project-title-row h1 {
+.project-title-row h1, .project-title-row h2 {
   font-size: inherit;
   font-weight: 400;
   line-height: 1;
@@ -73,3 +73,8 @@ body[data-page="projects"] .site-footer :focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .project-wordmark, .project-name { transition: none; }
 }
+
+.project-title-row { display: grid; gap: 12px; justify-items: start; }
+.fieldwork-wordmark .project-name { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.065em; }
+@keyframes project-enter { from { opacity: .55; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) { .project-title-row h2 { animation: project-enter .55s .12s both var(--ease); } }
