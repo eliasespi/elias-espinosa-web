@@ -17,7 +17,8 @@
   <link rel="stylesheet" href="/assets/inner.css?v=20261126-2">
   <script defer src="/assets/script.js?v=20261126-3"></script>
   <link rel="stylesheet" href="/assets/editorial.css?v=20261208-12">
-  <script type="module" src="/assets/page-motion.js?v=20261208-12"></script>
+  <link rel="stylesheet" href="/assets/projects.css?v=20261208-1">
+  <script type="module" src="/assets/page-motion.js?v=20261208-13"></script>
 </head>
 <body data-page="projects">
   <a class="skip" href="#content">Skip to content</a>
@@ -30,28 +31,25 @@
   </header>
 
   <main id="content" tabindex="-1">
-    <section class="editorial-page-hero"><div class="editorial-page-heading wrap"><h1>Projects</h1></div></section>
+    <section class="project-intro editorial-page-heading wrap" aria-labelledby="projects-heading">
+      <h1 id="projects-heading">Projects</h1>
+      <p>Independent projects</p>
+    </section>
 
-    <section class="projects-list quiet-projects wrap" aria-label="Project list">
-      <details id="nextshelved" class="project-accordion">
-        <summary>
-          <span class="project-accordion-number">01</span>
-          <div class="project-accordion-title">
-            <h2>NextShelved</h2>
-          </div>
-          <span class="project-accordion-meta">2026</span>
-          <span class="project-accordion-toggle" aria-hidden="true"></span>
-        </summary>
-
-        <div class="project-accordion-body">
-          <div class="project-accordion-copy">
-            <p>Discover books by mood, theme or feeling.</p>
-            <a class="text-link" href="https://nextshelved.com">Visit site</a>
-          </div>
-
-          
+    <section class="project-index wrap" aria-label="Project list">
+      <article id="nextshelved" class="project-feature" aria-labelledby="nextshelved-title">
+        <div class="project-feature-copy">
+          <div class="project-feature-meta"><span>01</span><span>2026</span></div>
+          <h2 id="nextshelved-title">NextShelved</h2>
+          <p>Discover books by mood, theme or feeling.</p>
+          <a class="project-feature-link" href="https://nextshelved.com">Visit site
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg>
+          </a>
         </div>
-      </details>
+        <a class="project-feature-visual" href="https://nextshelved.com" aria-label="Visit NextShelved">
+          <img src="/assets/nextshelved-preview.webp" alt="NextShelved's newspaper-inspired book discovery homepage" width="999" height="570" fetchpriority="high">
+        </a>
+      </article>
     </section>
   </main>
 

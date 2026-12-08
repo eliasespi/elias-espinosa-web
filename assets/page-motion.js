@@ -63,7 +63,7 @@ function watch(element) {
 }
 
 document.querySelectorAll(
-  '.about-profile-text p, .about-profile-photo, .project-accordion, .contact-actions, .photo-studio-bar'
+  '.about-profile-text p, .about-profile-photo, .project-accordion, .project-feature-copy, .project-feature-visual, .contact-actions, .photo-studio-bar'
 ).forEach(watch);
 
 // Collections are inserted asynchronously by the existing gallery.

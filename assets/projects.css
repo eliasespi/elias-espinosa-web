@@ -1,0 +1,158 @@
+/* Projects is a quiet, paper-toned portfolio index, not another photo hero. */
+body[data-page="projects"] .site-header {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+}
+body[data-page="projects"] .nav-bar {
+  border-bottom-color: var(--line-dark);
+}
+body[data-page="projects"] .site-header .brand,
+body[data-page="projects"] .site-header .brand:hover,
+body[data-page="projects"] .site-nav a,
+body[data-page="projects"] .nav-toggle {
+  color: var(--ink);
+}
+body[data-page="projects"] .site-header :focus-visible {
+  outline-color: var(--ink);
+}
+
+.project-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(44px, 5.5vw, 80px) 32px;
+}
+.project-intro h1 {
+  font-size: clamp(56px, 6.8vw, 92px);
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.project-intro > p {
+  color: var(--muted);
+  font-size: 14px;
+  padding-bottom: 6px;
+}
+.project-index {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: none;
+  border-top: 1px solid var(--line-dark);
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+.project-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  padding-block: clamp(24px, 4vw, 56px);
+  border-bottom: 1px solid var(--line-dark);
+}
+.project-feature-copy {
+  min-width: 0;
+  padding-block: 12px;
+}
+.project-feature-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 28px;
+}
+.project-feature-meta span + span::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 24px;
+  height: 1px;
+  background: var(--line-dark);
+  margin-right: 16px;
+}
+.project-feature-copy h2 {
+  font: 400 clamp(36px, 4.6vw, 64px)/1.04 var(--serif);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.project-feature-copy p {
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 30ch;
+  margin-top: 16px;
+}
+.project-feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 48px;
+  padding: 10px 16px;
+  margin-top: 28px;
+  border: 1px solid var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color .16s var(--ease), background .16s var(--ease);
+}
+.project-feature-link:hover,
+.project-feature-link:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+.project-feature-visual {
+  display: block;
+  background: #e3dfd6;
+  padding: clamp(20px, 3vw, 44px);
+  border: 1px solid #d7d2c7;
+  transition: background .18s var(--ease);
+}
+.project-feature-visual:hover,
+.project-feature-visual:focus-visible {
+  background: #d9d5ca;
+}
+.project-feature-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(35,39,34,.12);
+}
+@media(max-width: 800px) {
+  .project-feature {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .project-feature-copy {
+    padding-block: 0;
+  }
+  .project-feature-meta {
+    margin-bottom: 16px;
+  }
+  .project-feature-copy h2 {
+    font-size: clamp(36px, 8vw, 56px);
+  }
+}
+@media(max-width: 700px) {
+  body[data-page="projects"] .site-nav.is-open {
+    background: var(--paper);
+    border-color: var(--line-dark);
+  }
+  body[data-page="projects"] .site-nav a {
+    border-color: var(--line);
+  }
+  .project-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 32px 24px;
+  }
+  .project-intro h1 {
+    font-size: clamp(48px, 13vw, 64px);
+  }
+  .project-intro > p {
+    padding: 0;
+  }
+  .project-feature-visual {
+    padding: 16px;
+  }
+}
