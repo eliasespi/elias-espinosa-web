@@ -3,6 +3,39 @@ const status=document.querySelector('#status');
 const grid=document.querySelector('#collections');
 const viewer=document.querySelector('#viewer');
 document.querySelector('#close-viewer').onclick=()=>viewer.close();
+async function loadCarousel(projects){
+  if(!projects.length)return;
+  const ids=encodeURIComponent('('+projects.map(p=>p.id).join(',')+')');
+  const photos=await db('photo_images','select=id,path,caption,project_id,position&project_id=in.'+ids+'&order=position.asc,id.asc&limit=24');
+  const slides=await Promise.all(photos.map(async photo=>{
+    try{return {...photo,src:await imageUrl(photo.path)}}catch{return null}
+  }));
+  const items=slides.filter(Boolean);
+  if(!items.length)return;
+  const carousel=document.querySelector('#photo-carousel');
+  const image=document.querySelector('#photo-carousel-image');
+  const controls=document.querySelector('#photo-carousel-controls');
+  const count=document.querySelector('#photo-count');
+  let index=0,version=0;
+  function show(next){
+    index=(next+items.length)%items.length;
+    const slide=items[index],current=++version;
+    const preload=new Image();
+    preload.onload=()=>{
+      if(current!==version)return;
+      image.src=slide.src;
+      image.alt=slide.caption||projects.find(p=>p.id===slide.project_id)?.title||'Featured photograph';
+      carousel.hidden=false;
+      controls.hidden=items.length<2;
+      count.textContent=(index+1)+' / '+items.length;
+      document.querySelector('.photo-coming-soon').hidden=true;
+    };
+    preload.src=slide.src;
+  }
+  document.querySelector('#photo-prev').onclick=()=>show(index-1);
+  document.querySelector('#photo-next').onclick=()=>show(index+1);
+  show(0);
+}
 async function load(){
   if(!configured) return;
   status.textContent='Loading collections…';
@@ -29,6 +62,7 @@ async function load(){
     }
     return;
   }
+  loadCarousel(projects).catch(()=>{});
   status.textContent=projects.length?'':'No collections yet.';
   projects.forEach((p,i)=>{
     const a=el('a','','photo-collection-link');

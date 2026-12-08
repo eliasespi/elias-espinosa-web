@@ -17,8 +17,8 @@
   <link rel="stylesheet" href="/assets/inner.css?v=20261126-2">
   <script defer src="/assets/script.js?v=20261126-3"></script>
   <link rel="stylesheet" href="/photography/studio.css?v=20261201-1">
-  <script type="module" src="/photography/gallery.js?v=20261208-1"></script>
-  <link rel="stylesheet" href="/assets/editorial.css?v=20261208-1">
+  <script type="module" src="/photography/gallery.js?v=20261208-2"></script>
+  <link rel="stylesheet" href="/assets/editorial.css?v=20261208-2">
 </head>
 <body data-page="photography">
   <a class="skip" href="#content">Skip to content</a>
@@ -31,8 +31,12 @@
   </header>
 
   <main id="content" tabindex="-1">
-    <section class="editorial-page-hero"><div class="editorial-page-heading wrap"><h1 id="collection-title">Photography</h1><p class="photo-coming-soon">Coming soon!</p></div></section>
+    <section class="editorial-page-hero">
+      <div id="photo-carousel" class="photo-carousel" hidden><img id="photo-carousel-image" alt=""></div>
+      <div id="photo-carousel-controls" class="photo-carousel-controls" hidden aria-label="Featured photography controls"><button id="photo-prev" type="button" aria-label="Previous photograph">‹</button><span id="photo-count" aria-live="polite"></span><button id="photo-next" type="button" aria-label="Next photograph">›</button></div>
+      <div class="editorial-page-heading wrap"><h1 id="collection-title">Photography</h1><p class="photo-coming-soon">Coming soon!</p></div></section>
     <section class="projects-list quiet-projects wrap photo-collections" aria-label="Photography collections">
+      <div class="photo-studio-bar"><a href="/photography/admin/" class="photo-studio-link">Manage photos &amp; folders <span aria-hidden="true">↗</span></a></div>
       <p id="status" class="photo-status" role="status">No collections yet.</p>
       <div id="collections"></div>
       <dialog id="viewer" aria-label="Photograph">
