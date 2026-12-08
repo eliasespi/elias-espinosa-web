@@ -75,16 +75,12 @@ body[data-page="projects"] .site-footer :focus-visible {
 }
 
 .project-title-row { display: grid; gap: 12px; justify-items: start; }
+/* Fieldwork's selected wordmark, shared by the project index and preview. */
 :root {
-  --fieldwork-font: Georgia, "Times New Roman", serif;
-  --fieldwork-weight: 400;
+  --fieldwork-font: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --fieldwork-weight: 500;
   --fieldwork-tracking: -.065em;
 }
-/* Query-only type studies; the default remains unchanged until a design is selected. */
-:root[data-fw-logo="cormorant"] { --fieldwork-font: "Cormorant Garamond", Georgia, serif; --fieldwork-weight: 600; --fieldwork-tracking: -.045em; }
-:root[data-fw-logo="baskerville"] { --fieldwork-font: "Libre Baskerville", Georgia, serif; --fieldwork-weight: 400; --fieldwork-tracking: -.055em; }
-:root[data-fw-logo="space"] { --fieldwork-font: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; --fieldwork-weight: 500; --fieldwork-tracking: -.065em; }
-:root[data-fw-logo="plex"] { --fieldwork-font: "IBM Plex Mono", "Courier New", monospace; --fieldwork-weight: 500; --fieldwork-tracking: -.055em; }
 .fieldwork-wordmark .project-name { font-family: var(--fieldwork-font); font-weight: var(--fieldwork-weight); letter-spacing: var(--fieldwork-tracking); }
 @keyframes project-enter { from { opacity: .55; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) { .project-title-row h2 { animation: project-enter .55s .12s both var(--ease); } }
