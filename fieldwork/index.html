@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fieldwork | Elias Espinosa</title>
   <meta name="description" content="An interactive preview of Fieldwork, a personal workspace for everyday planning, projects and files.">
-  <meta name="theme-color" content="#303c35">
+  <meta name="theme-color" content="#222325">
   <link rel="canonical" href="https://www.eliasmespinosa.com/fieldwork/">
   <link rel="icon" href="/assets/ee-favicon.svg?v=20261021-3" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css?v=20261126-2">
   <link rel="stylesheet" href="/assets/neutral.css?v=20261208-12">
   <link rel="stylesheet" href="/assets/inner.css?v=20261126-2">
   <link rel="stylesheet" href="/assets/editorial.css?v=20261208-12">
-  <link rel="stylesheet" href="/assets/projects.css?v=20261208-5">
+  <link rel="stylesheet" href="/assets/projects.css?v=20261208-6">
   <script defer src="/assets/script.js?v=20261126-3"></script>
 <style>
 .fieldwork-page .fieldwork-content{width:min(940px,calc(100% - 2 * var(--gutter)));margin:auto;padding:clamp(36px,6vw,72px) 0 45px}
@@ -42,10 +42,48 @@
 @media(max-width:700px){
  .fw-heading{margin-bottom:22px}.fw-return{position:static;display:block;width:max-content;margin:0 0 12px}.fw-description{font-size:12px}.fw-top{grid-template-columns:1fr;gap:6px}.fw-brand{grid-column:1}.fw-status{grid-column:1;justify-self:center}.fw-tabs{justify-content:space-between;gap:8px;padding:0 12px}.fw-tab{font-size:11px!important}.fw-agent-layout{grid-template-columns:1fr;gap:12px}
 }
+
+/* Soft, continuously shifting light behind the workspace, not on the interface. */
+body[data-page="projects"].fieldwork-page {
+  position:relative;
+  isolation:isolate;
+  background:#222325;
+  color:#fffdf6;
+}
+body.fieldwork-page::before {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:-32%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 30% 28%, #53565b 0%, #383a3e 25%, transparent 54%),
+    radial-gradient(ellipse at 72% 76%, #474a4d 0%, #2f3134 31%, transparent 60%),
+    #202123;
+  transform:translate3d(-3%, -2%, 0) scale(1.02);
+  animation:fieldwork-light 22s ease-in-out infinite alternate;
+}
+body.fieldwork-page::after {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(15,16,17,.15),transparent 38%,rgba(15,16,17,.18));
+}
+@keyframes fieldwork-light {
+  0% { transform:translate3d(-4%, -3%, 0) scale(1.03) rotate(-5deg); }
+  50% { transform:translate3d(2%, 3%, 0) scale(1.1) rotate(3deg); }
+  100% { transform:translate3d(5%, -1%, 0) scale(1.04) rotate(7deg); }
+}
+body.fieldwork-page .fw-caption,body.fieldwork-page .fw-description {color:#e0e0e0}
+body.fieldwork-page .fw-return {color:#dedede;border-color:#a5a5a5}
+body.fieldwork-page .fw-window {border-color:#67696d;box-shadow:0 26px 65px rgba(0,0,0,.26)}
+@media(max-width:700px) {body[data-page="projects"].fieldwork-page .site-nav.is-open{background:#2a2b2d}}
+@media(prefers-reduced-motion:reduce) {body.fieldwork-page::before{animation:none;transform:none}}
 </style>
-<script>
-(()=>{const name=new URLSearchParams(location.search).get('logo');const fonts={cormorant:'Cormorant+Garamond:wght@600',baskerville:'Libre+Baskerville:wght@400',space:'Space+Grotesk:wght@500',plex:'IBM+Plex+Mono:wght@500'};if(Object.hasOwn(fonts,name)){document.documentElement.dataset.fwLogo=name;const link=document.createElement('link');link.rel='stylesheet';link.href='https://fonts.googleapis.com/css2?family='+fonts[name]+'&display=swap';document.head.appendChild(link)}})();
-</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&amp;display=swap">
 </head>
 <body data-page="projects" class="fieldwork-page">
   <a class="skip" href="#content">Skip to content</a>
