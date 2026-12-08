@@ -11,8 +11,15 @@
     if (letters) letters.textContent = word;
     field?.classList.remove('is-typing');
   }
-  function reveal(banner) {
-    if (motion.matches || banner.classList.contains('is-entered')) return;
+  function reveal(banner, replay = false) {
+    if (motion.matches || (!replay && banner.classList.contains('is-entered'))) return;
+    if (replay) {
+      observer?.unobserve(banner);
+      // Restart the CSS ink stroke / grid animation even on a previously visited banner.
+      banner.classList.remove('is-entered');
+      if (banner === field) finishTyping();
+      void banner.offsetWidth;
+    }
     banner.classList.add('is-entered');
     if (banner !== field || !letters) return;
     letters.textContent = '';
@@ -41,6 +48,12 @@
       banners.forEach(banner => observer.observe(banner));
     } else banners.forEach(reveal);
   }
+  banners.forEach(banner => {
+    banner.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch' || motion.matches) return;
+      reveal(banner, true);
+    });
+  });
   motion.addEventListener('change', event => {
     if (event.matches) {
       observer?.disconnect();
