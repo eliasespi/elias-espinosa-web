@@ -7,7 +7,7 @@
 }
 body[data-page="home"]{background:#1d2824;color:#f7f5ed}
 .editorial-home{position:relative;min-height:100svh;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:0 var(--gutter)}
-.hero-photograph{position:absolute;inset:0;z-index:-2;background:#26302b url('/assets/home-lake-portrait.webp') center 57%/cover no-repeat}
+.hero-photograph{position:absolute;inset:0;z-index:-2;background:#26302b url('/assets/home-lake-portrait-2560.webp') center 57%/cover no-repeat}
 .editorial-home::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 28%,rgba(0,0,0,.04) 60%,rgba(0,0,0,.30))}
 .editorial-masthead{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:88px;border-bottom:1px solid rgba(255,255,255,.23);color:#fffdf6}
 .editorial-masthead h1{font:400 clamp(26px,3.3vw,44px)/1 var(--serif);letter-spacing:-.065em;white-space:nowrap}
