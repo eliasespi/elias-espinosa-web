@@ -16,6 +16,19 @@
   <link rel="stylesheet" href="/assets/neutral.css?v=20261208-12">
   <script defer src="/assets/script.js?v=20261126-3"></script>
   <link rel="stylesheet" href="/assets/editorial.css?v=20261208-12">
+  <style>
+    /* Homepage only: the name sits directly on the photograph, without a nav bar or rule. */
+    .editorial-home .home-name {
+      display: block;
+      width: 100%;
+      margin: clamp(26px, 4.5svh, 46px) 0 0;
+      color: #fffdf6;
+      font: 400 min(44px, 9vw)/1.05 var(--serif);
+      letter-spacing: -.065em;
+      text-align: center;
+      white-space: nowrap;
+    }
+  </style>
   <link rel="preload" as="image" href="/assets/home-lake-portrait-2560.webp">
   <script type="module" src="/assets/home-motion.js?v=20261208-12"></script>
 </head>
@@ -25,9 +38,7 @@
 
   <main id="content" class="editorial-home" tabindex="-1">
     <div class="hero-photograph" aria-hidden="true"></div>
-    <header class="editorial-masthead">
-      <h1><a href="/" aria-label="Elias Espinosa, home">Elias Espinosa</a></h1>
-    </header>
+    <h1 class="home-name">Elias Espinosa</h1>
     <nav class="editorial-hero-action" aria-label="Primary"><a href="/about.html">About</a><a href="/photography/">Photography</a><a href="/work.html">Projects</a><a href="/contact.html">Contact</a></nav>
     <div class="hero-rule" aria-hidden="true"></div>
   </main>
