@@ -158,3 +158,31 @@ body.photography-archive .photo-studio-link:hover { color: var(--photo-ink); }
   .hub-card-wordmark { opacity: .8; }
   .hub-card-state { opacity: .75; transform: none; }
 }
+
+/* Protected albums have no publicly loaded cover photographs. */
+.hub-card.is-protected .hub-card-state {
+  opacity: .72; transform: none;
+}
+.hub-card-lock { display:block; width:17px; height:17px; margin-bottom:5px; opacity:.65; }
+.hub-card:is(:hover,:focus-visible) .hub-card-lock { opacity:1; }
+.album-lock { min-height:clamp(300px,42svh,470px); display:grid; place-items:center; padding-bottom:55px; }
+.album-lock-panel { text-align:center; width:min(100%,380px); padding:12px; }
+.album-lock-icon { width:29px;height:29px;color:var(--photo-muted);margin-bottom:18px; }
+.album-lock-panel h2 { font:400 29px/1.1 var(--serif);letter-spacing:-.035em;margin-bottom:10px; }
+.album-lock-panel>p { color:var(--photo-muted);font-size:13px;line-height:1.5; }
+.album-unlock { display:grid;gap:11px;text-align:left;margin-top:24px; }
+.album-lock-label { color:var(--photo-muted);font-size:11px; }
+.album-unlock input { font:inherit;color:var(--photo-ink);border:1px solid var(--photo-rule);background:#242424;padding:12px 14px;min-width:0;border-radius:0; }
+.album-unlock button { display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:11px 14px;border:1px solid var(--photo-ink);background:var(--photo-ink);color:var(--photo-bg);font:500 12px/1.3 var(--sans);cursor:pointer; }
+.album-unlock button:hover { background:#d8d5ce; }
+.album-unlock button:disabled { opacity:.55;cursor:wait; }
+#album-unlock-feedback { min-height:18px;color:var(--photo-muted);font-size:12px;line-height:1.4; }
+
+/* The final rows expand cleanly instead of leaving an incomplete grid. */
+@media(min-width:601px) {
+  .hub-card--half { flex-basis:50%;aspect-ratio:9 / 4; }
+  .hub-card--full { flex-basis:100%;aspect-ratio:9 / 2; }
+}
+@media(max-width:600px) {
+  .hub-card:last-child:nth-child(odd) { flex-basis:100%;aspect-ratio:3 / 1; }
+}

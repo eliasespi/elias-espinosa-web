@@ -17,8 +17,8 @@
   <link rel="stylesheet" href="/assets/inner.css?v=20261126-2">
   <script defer src="/assets/script.js?v=20261126-3"></script>
   <link rel="stylesheet" href="/assets/editorial.css?v=20261208-12">
-  <link rel="stylesheet" href="/photography/studio.css?v=20261208-15">
-  <script type="module" src="/photography/gallery.js?v=20261208-15"></script>
+  <link rel="stylesheet" href="/photography/studio.css?v=20261209-16">
+  <script type="module" src="/photography/gallery.js?v=20261209-16"></script>
 </head>
 <body data-page="photography" class="photography-archive">
   <a class="skip" href="#content">Skip to content</a>
@@ -48,6 +48,19 @@
       <div class="hub-admin wrap">
         <span id="hub-total"></span>
         <a href="/photography/admin/" class="photo-studio-link">Manage photos &amp; folders <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="album-lock" class="album-lock wrap" aria-label="Password protected album" hidden>
+      <div class="album-lock-panel">
+        <svg class="album-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+        <h2>Private collection</h2>
+        <p>Enter the password shared with you to view this album.</p>
+        <form id="album-unlock" class="album-unlock">
+          <label for="album-password" class="album-lock-label">Album password</label>
+          <input id="album-password" name="password" type="password" autocomplete="current-password" required maxlength="72">
+          <button id="album-unlock-submit" type="submit">Unlock collection <span aria-hidden="true">→</span></button>
+          <p id="album-unlock-feedback" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
     <section id="photo-archive" class="photo-archive wrap" aria-label="Collection photographs" hidden>

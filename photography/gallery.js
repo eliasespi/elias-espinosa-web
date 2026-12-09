@@ -1,4 +1,4 @@
-import {configured,db,imageUrl,el} from './api.js?v=5';
+import {configured,db,imageUrl,el,albumAction} from './api.js?v=6';
 
 const status = document.querySelector('#status');
 const grid = document.querySelector('#collections');
@@ -9,6 +9,12 @@ const viewer = document.querySelector('#viewer');
 const large = document.querySelector('#large-photo');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const signed = new Map();
+const lockPanel=document.querySelector('#album-lock');
+const unlockForm=document.querySelector('#album-unlock');
+const unlockInput=document.querySelector('#album-password');
+const unlockFeedback=document.querySelector('#album-unlock-feedback');
+const unlockButton=document.querySelector('#album-unlock-submit');
+let unlockSession=null;
 let gallery = [], viewerIndex = 0, viewerVersion = 0;
 
 function srcFor(path) {
@@ -53,6 +59,11 @@ function makeCard(project,i) {
   const date = formattedDate(project);
   const state = el('span',date ? date+' · Coming soon' : 'Coming soon','hub-card-state');
   overlay.append(el('span',project.title,'hub-card-wordmark'),state);
+  if(project.password_protected){
+    card.classList.add('is-protected');
+    card.setAttribute('aria-label','Open password-protected album '+project.title);
+    state.textContent='Password protected';
+  }
   card.append(paper,overlay);
   card.addEventListener('click',event=>intercept(event,()=>navigate(project.id)));
   const tab = el('button',project.title);
@@ -63,6 +74,7 @@ function makeCard(project,i) {
   return {project,card,tab,state,coverPromise:null};
 }
 function loadCover(record) {
+  if(record.project.password_protected) return Promise.resolve();
   if(record.coverPromise) return record.coverPromise;
   record.coverPromise=(async()=>{
     try {
@@ -118,6 +130,11 @@ async function renderRoute({scroll=false}={}) {
   if(viewer.open) viewer.close();
   grid.replaceChildren();
   gallery=[];
+  unlockSession=null;
+  lockPanel.hidden=true;
+  unlockForm.reset();
+  unlockFeedback.textContent='';
+  unlockButton.disabled=false;
   status.textContent='';
   subtitle.hidden=true;
   if(id){
@@ -153,7 +170,7 @@ async function showViewer(index) {
   large.alt=photo.caption||title.textContent;
   large.removeAttribute('src');
   try {
-    const src=await srcFor(photo.path);
+    const src=await srcForPhoto(photo);
     if(version!==viewerVersion) return;
     large.src=src;
   } catch {
@@ -175,15 +192,74 @@ viewer.addEventListener('keydown',event=>{
 });
 viewer.addEventListener('click',event=>{if(event.target===viewer) viewer.close();});
 
+async function srcForPhoto(photo) {
+  if(!photo.protected) return srcFor(photo.path);
+  const session=unlockSession;
+  if(!session) throw Error('Album is locked.');
+  if(photo.src&&photo.expiresAt>Date.now()) return photo.src;
+  const result=await albumAction('image',session.album,{token:session.token,photo:photo.id});
+  if(result.status!=='ok'||unlockSession!==session) throw Error('Album access expired.');
+  photo.src=result.photo.src;
+  photo.expiresAt=result.photo.expiresAt;
+  return photo.src;
+}
+
 async function loadCollection(project,version) {
-  title.textContent = project.title;
-  document.title = project.title+' | Photography | Elias Espinosa';
-  document.querySelector('.photo-back').hidden=false;
+  title.textContent=project.title;
+  document.title=project.title+' | Photography | Elias Espinosa';
+  backLink.hidden=false;
   const date=formattedDate(project);
   if(date){subtitle.textContent=date;subtitle.hidden=false;}
   label.textContent='Photographs';
+  if(project.password_protected){
+    archive.hidden=true;
+    lockPanel.hidden=false;
+    status.textContent='';
+    return;
+  }
   status.textContent='Loading photographs…';
   const photos=await photosQuery(project.id);
+  await renderPhotos(project,version,photos);
+}
+
+unlockForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(unlockButton.disabled||!selected?.project.password_protected)return;
+  const project=selected.project, version=routeVersion;
+  const password=unlockInput.value;
+  unlockButton.disabled=true;
+  unlockFeedback.textContent='Checking password…';
+  try {
+    const result=await albumAction('unlock',project.id,{password});
+    if(version!==routeVersion)return;
+    unlockInput.value='';
+    if(result.status==='limited'){unlockFeedback.textContent='Too many attempts. Please try again in five minutes.';return;}
+    if(result.status!=='ok'){unlockFeedback.textContent='That password was incorrect or this album is unavailable.';unlockInput.focus();return;}
+    const session={album:project.id,token:result.token};
+    unlockSession=session;
+    unlockFeedback.textContent='Loading photographs…';
+    const photos=[];
+    let offset=0;
+    do {
+      const page=await albumAction('photos',project.id,{token:session.token,offset});
+      if(version!==routeVersion||unlockSession!==session)return;
+      if(page.status!=='ok')throw Error('Unable to load the protected collection.');
+      photos.push(...page.photos.map(photo=>({...photo,protected:true})));
+      offset=page.nextOffset;
+    }while(offset!==null);
+    lockPanel.hidden=true;
+    archive.hidden=false;
+    unlockFeedback.textContent='';
+    await renderPhotos(project,version,photos);
+    if(version===routeVersion)title.focus({preventScroll:true});
+  }catch{
+    if(version===routeVersion){unlockSession=null;gallery=[];grid.replaceChildren();archive.hidden=true;lockPanel.hidden=false;unlockFeedback.textContent='Unable to unlock the album. Please try again.';}
+  }finally{
+    if(version===routeVersion)unlockButton.disabled=false;
+  }
+});
+
+async function renderPhotos(project,version,photos){
   if(version!==routeVersion)return;
   gallery=photos;
   label.textContent=gallery.length+' '+(gallery.length===1?'photograph':'photographs');
@@ -208,7 +284,7 @@ async function loadCollection(project,version) {
     await Promise.all(pending.slice(i,i+8).map(async ({photo,img,figure,button})=>{
       const unavailable=()=>{button.remove();figure.prepend(el('p','Photograph unavailable','photo-status'));};
       img.addEventListener('error',unavailable,{once:true});
-      try{img.src=await srcFor(photo.path);}catch{unavailable();}
+      try{img.src=await srcForPhoto(photo);}catch{unavailable();}
     }));
   }
 }
@@ -223,6 +299,11 @@ async function load() {
     if(page.length<100)break;
   }
   records=projects.map(makeCard);
+  // Balance incomplete final rows without gaps: 5→3+2, 7→3+2+2.
+  const remainder=records.length%3;
+  if(records.length===1)records[0].card.classList.add('hub-card--full');
+  else if(remainder===2)records.slice(-2).forEach(r=>r.card.classList.add('hub-card--half'));
+  else if(remainder===1)records.slice(-4).forEach(r=>r.card.classList.add('hub-card--half'));
   document.querySelector('#hub-total').textContent=records.length+' '+(records.length===1?'collection':'collections');
   await renderRoute();
   window.addEventListener('popstate',()=>renderRoute().catch(routeError));

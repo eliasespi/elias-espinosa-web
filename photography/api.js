@@ -12,3 +12,8 @@ export function db(table,query='',options={}){return request('/rest/v1/'+table+'
 export function objectPath(path){return path.split('/').map(encodeURIComponent).join('/')}
 export async function imageUrl(path){const result=await request('/storage/v1/object/sign/photography/'+objectPath(path),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expiresIn:900})});return url+'/storage/v1'+result.signedURL}
 export function el(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
+
+// Album access is enforced server-side. No secret credentials are sent to this client.
+export function albumAction(action,album,fields={}){
+ return request('/functions/v1/photo-album-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,album,...fields})});
+}

@@ -38,3 +38,14 @@
 @keyframes studio-fade{from{opacity:0}to{opacity:1}}
 @keyframes studio-progress{from{transform:translateX(-100%)}to{transform:translateX(415%)}}
 @media(prefers-reduced-motion:reduce){.studio *, .studio *::before,.studio *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Per-album privacy controls, separate from publication status. */
+.album-access { display:grid;gap:14px;background:var(--cream);border:1px solid var(--line);padding:20px; }
+.album-access-heading { display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap; }
+.album-access-badge { color:var(--muted);font-size:11px;letter-spacing:.04em; }
+.album-access .album-password-form { max-width:520px;gap:10px; }
+.album-access .album-password-form .primary { justify-self:start; }
+.studio .album-show-password { display:flex;align-items:center;gap:7px;width:max-content; }
+.studio .album-show-password input { width:15px;height:15px;margin:0;accent-color:var(--ink); }
+.album-access-actions { display:flex;flex-wrap:wrap;gap:8px; }
+.album-access .muted { font-size:12px; }
