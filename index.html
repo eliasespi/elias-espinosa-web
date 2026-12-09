@@ -28,6 +28,14 @@
       text-align: center;
       white-space: nowrap;
     }
+    /* The source photograph is used as supplied, with its subject centered on every screen. */
+    .editorial-home .hero-photograph {
+      background-image: url('/assets/home-lake-bw-8489.webp');
+      background-position: 50% 57%;
+    }
+    @media (max-width: 700px) {
+      .editorial-home .hero-photograph { background-position: 50% center; }
+    }
     /* A quiet, photographic lift in exposure, not a replacement cursor. */
     .editorial-home .home-cursor-light {
       position: absolute;
@@ -48,7 +56,7 @@
       .editorial-home .home-cursor-light { display: none; }
     }
   </style>
-  <link rel="preload" as="image" href="/assets/home-lake-portrait-2560.webp">
+  <link rel="preload" as="image" href="/assets/home-lake-bw-8489.webp">
   <script type="module" src="/assets/home-motion.js?v=20261209-20"></script>
 </head>
 <body data-page="home">
