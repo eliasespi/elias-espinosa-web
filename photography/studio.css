@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/assets/fonts/InstrumentSans-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 /* Photography uses the same charcoal, ivory and modern editorial typography as the personal site. */
 html:has(body.photography-archive) { background: #292929; color-scheme: dark; }
 body[data-page="photography"].photography-archive {
@@ -98,8 +106,8 @@ body.photography-archive :focus-visible { outline-color: var(--photo-ink); }
   background: linear-gradient(0deg,#11111136,transparent 45%,#11111110);
 }
 .hub-card-wordmark {
-  font: 400 clamp(25px,3vw,44px)/1.13 var(--serif);
-  letter-spacing: -.04em; text-wrap: balance;
+  font: 500 clamp(21px,2.65vw,37px)/1.16 "Instrument Sans", "Helvetica Neue", var(--sans);
+  letter-spacing: -.035em; text-wrap: balance;
   opacity: .52; transition: opacity .42s var(--ease), transform .42s var(--ease);
 }
 .hub-card.has-photo .hub-card-wordmark { text-shadow: 0 1px 8px #1119,0 1px 2px #1118; }
