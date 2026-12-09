@@ -47,12 +47,13 @@ const stage = document.querySelector('#hub-stage');
 const archive = document.querySelector('#photo-archive');
 const backLink = document.querySelector('.photo-back');
 let records = [], selected = null, routeVersion = 0;
-let coverObserver;
+let coverObserver, revealObserver;
 
 function folderHref(id) { return '/photography/?project='+encodeURIComponent(id); }
 function makeCard(project,i) {
   const card = el('a','','hub-card');
   card.href=folderHref(project.id);
+  card.style.setProperty('--cover-delay',String((i%3)*55)+'ms');
   card.setAttribute('aria-label','Open '+project.title);
   const paper = el('span','','hub-card-paper');
   const overlay = el('span','','hub-card-label');
@@ -101,10 +102,20 @@ function watchCovers() {
         if(!entry.isIntersecting)continue;
         coverObserver.unobserve(entry.target);
         const record=byCard.get(entry.target);
-        if(record){record.card.classList.add('is-revealed');loadCover(record);}
+        if(record)loadCover(record);
       }
     },{rootMargin:'300px 0px',threshold:0});
     records.forEach(record=>coverObserver.observe(record.card));
+    if(!motion.matches){
+      revealObserver=new IntersectionObserver(entries=>{
+        for(const entry of entries){
+          if(!entry.isIntersecting)continue;
+          revealObserver.unobserve(entry.target);
+          entry.target.classList.add('is-revealed');
+        }
+      },{threshold:.12});
+      records.forEach(record=>revealObserver.observe(record.card));
+    }
   }else records.forEach(loadCover);
 }
 
@@ -272,6 +283,7 @@ async function renderPhotos(project,version,photos){
     button.setAttribute('aria-label','View photograph '+(i+1));
     img.alt=photo.caption||project.title;
     img.loading='lazy';img.decoding='async';
+    img.addEventListener('load',()=>img.classList.add('is-developed'),{once:true});
     button.onclick=()=>openViewer(i);
     button.append(img);figure.append(button);
     if(photo.caption)figure.append(el('figcaption',photo.caption));
