@@ -28,9 +28,28 @@
       text-align: center;
       white-space: nowrap;
     }
+    /* A quiet, photographic lift in exposure, not a replacement cursor. */
+    .editorial-home .home-cursor-light {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: clamp(240px, 32vw, 440px);
+      aspect-ratio: 1;
+      margin: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,255,255,.092) 0%, rgba(255,255,255,.045) 35%, rgba(255,255,255,.012) 62%, transparent 75%);
+      opacity: 0;
+      transition: opacity 420ms ease;
+    }
+    .editorial-home .home-cursor-light.is-visible { opacity: 1; }
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      .editorial-home .home-cursor-light { display: none; }
+    }
   </style>
   <link rel="preload" as="image" href="/assets/home-lake-portrait-2560.webp">
-  <script type="module" src="/assets/home-motion.js?v=20261209-19"></script>
+  <script type="module" src="/assets/home-motion.js?v=20261209-20"></script>
 </head>
 <body data-page="home">
   <a class="skip" href="#content">Skip to content</a>
@@ -38,6 +57,7 @@
 
   <main id="content" class="editorial-home" tabindex="-1">
     <div class="hero-photograph" aria-hidden="true"></div>
+    <div class="home-cursor-light" aria-hidden="true"></div>
     <h1 class="home-name">Elias Espinosa</h1>
     <nav class="editorial-hero-action" aria-label="Primary"><a href="/about.html">About</a><a href="/photography/">Photography</a><a href="/work.html">Projects</a><a href="/contact.html">Contact</a></nav>
     <div class="hero-rule" aria-hidden="true"></div>

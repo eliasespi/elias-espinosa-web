@@ -58,3 +58,65 @@ if (photograph && name && links.length && !motion.matches) {
   window.addEventListener('pagehide', finish);
   intro.play();
 }
+
+// A tiny lift in photographic exposure follows a mouse and settles at rest.
+const home = document.querySelector('.editorial-home');
+const light = document.querySelector('.home-cursor-light');
+const precisePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+if (home && light) {
+  let frame = 0, lastTime = 0, active = false;
+  let x = 0, y = 0, targetX = 0, targetY = 0;
+
+  function place() {
+    light.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+  }
+
+  function track(time) {
+    frame = 0;
+    const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16;
+    lastTime = time;
+    const ease = 1 - Math.exp(-elapsed / 90);
+    x += (targetX - x) * ease;
+    y += (targetY - y) * ease;
+    if (Math.hypot(targetX - x, targetY - y) < .35) {
+      x = targetX;
+      y = targetY;
+      lastTime = 0;
+      place();
+      return;
+    }
+    place();
+    frame = requestAnimationFrame(track);
+  }
+
+  function hide() {
+    light.classList.remove('is-visible');
+    active = false;
+    if (frame) cancelAnimationFrame(frame);
+    frame = lastTime = 0;
+  }
+
+  home.addEventListener('pointermove', event => {
+    if (motion.matches || !precisePointer.matches || event.pointerType !== 'mouse') return hide();
+    const bounds = home.getBoundingClientRect();
+    targetX = event.clientX - bounds.left;
+    targetY = event.clientY - bounds.top;
+    if (!active) {
+      x = targetX;
+      y = targetY;
+      place();
+      active = true;
+      light.classList.add('is-visible');
+    } else if (!frame) {
+      frame = requestAnimationFrame(track);
+    }
+  }, { passive: true });
+
+  home.addEventListener('pointerleave', hide);
+  home.addEventListener('pointercancel', hide);
+  window.addEventListener('blur', hide);
+  window.addEventListener('pagehide', hide);
+  motion.addEventListener('change', hide);
+  precisePointer.addEventListener('change', hide);
+}
