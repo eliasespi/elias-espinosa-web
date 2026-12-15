@@ -5,7 +5,7 @@ const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const active = new Map();
 const seen = new WeakSet();
 
-function enter(element, { delay = 0, distance = 6, duration = 460, from = .65 } = {}) {
+function enter(element, { delay = 0, distance = 5, duration = 440, from = .82 } = {}) {
   if (!element || motion.matches) return;
   active.get(element)?.complete();
   const animation = animate(element, {
@@ -39,9 +39,16 @@ document.addEventListener('focusin', event => {
   }
 });
 window.addEventListener('pagehide', finish);
+document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
 
 const heading = document.querySelector('.editorial-page-heading h1');
-enter(heading, { distance: 8, duration: 480, from: .6 });
+enter(heading, { distance: 6, duration: 480, from: .78 });
+// Contact has no visual heading. Reveal the two links without moving their layout.
+if (document.body.dataset.page === 'contact') {
+  document.querySelectorAll('.contact-button').forEach((link, i) =>
+    enter(link, { delay: 65 + i * 85, distance: 0, duration: 450, from: .74 })
+  );
+}
 const caption = document.querySelector('.photo-coming-soon');
 if (caption && !caption.hidden) enter(caption, { delay: 50, distance: 4, duration: 420 });
 
@@ -63,7 +70,7 @@ function watch(element) {
 }
 
 document.querySelectorAll(
-  '.about-profile-text p, .about-profile-photo, .project-accordion, .project-feature-copy, .project-feature-visual, .contact-actions, .photo-studio-bar'
+  '.about-profile-text p, .about-profile-photo, .project-accordion, .project-feature-copy, .project-feature-visual, .photo-studio-bar'
 ).forEach(watch);
 
 // Collections are inserted asynchronously by the existing gallery.
@@ -88,3 +95,4 @@ document.querySelectorAll('.project-accordion').forEach(project => {
     else active.get(body)?.complete();
   });
 });
+

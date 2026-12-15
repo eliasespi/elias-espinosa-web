@@ -9,10 +9,11 @@
   duplicate.setAttribute('aria-hidden', 'true');
   duplicate.querySelectorAll('[fetchpriority]').forEach(img => img.removeAttribute('fetchpriority'));
   track.append(duplicate);
-  let paused = false;
+  let paused = false, visible = true;
   const sync = () => {
     banner.classList.toggle('is-animated', !reducedMotion.matches);
     banner.classList.toggle('is-paused', paused);
+    banner.classList.toggle('is-idle', !visible || document.hidden);
     pause.hidden = reducedMotion.matches;
     pause.setAttribute('aria-label', paused ? 'Resume photo carousel' : 'Pause photo carousel');
   };
@@ -21,5 +22,13 @@
     sync();
   });
   reducedMotion.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: .01 }).observe(banner);
+  }
   sync();
 })();
+

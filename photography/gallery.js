@@ -179,6 +179,7 @@ async function showViewer(index) {
   document.querySelector('#viewer-count').textContent=(viewerIndex+1)+' / '+gallery.length;
   document.querySelector('#viewer-caption').textContent=photo.caption||'';
   large.alt=photo.caption||title.textContent;
+  large.classList.remove('is-developed');
   large.removeAttribute('src');
   try {
     const src=await srcForPhoto(photo);
@@ -196,7 +197,13 @@ function openViewer(index) {
 document.querySelector('#close-viewer').onclick=()=>viewer.close();
 document.querySelector('#viewer-prev').onclick=()=>showViewer(viewerIndex-1);
 document.querySelector('#viewer-next').onclick=()=>showViewer(viewerIndex+1);
-viewer.addEventListener('close',()=>{viewerVersion++;large.removeAttribute('src');});
+large.addEventListener('load',()=>{
+  if(viewer.open&&large.hasAttribute('src')&&large.naturalWidth)large.classList.add('is-developed');
+});
+large.addEventListener('error',()=>{
+  if(viewer.open&&large.hasAttribute('src'))document.querySelector('#viewer-caption').textContent='Photograph unavailable. Please try again.';
+});
+viewer.addEventListener('close',()=>{viewerVersion++;large.classList.remove('is-developed');large.removeAttribute('src');});
 viewer.addEventListener('keydown',event=>{
   if(event.key==='ArrowLeft'){event.preventDefault();showViewer(viewerIndex-1);}
   if(event.key==='ArrowRight'){event.preventDefault();showViewer(viewerIndex+1);}
@@ -321,3 +328,4 @@ async function load() {
   window.addEventListener('popstate',()=>renderRoute().catch(routeError));
 }
 load().catch(routeError);
+

@@ -217,3 +217,12 @@ body.photography-archive .photo-studio-link:hover { color: var(--photo-ink); }
 @media(max-width:600px) {
   .hub-card:last-child:nth-child(odd) { flex-basis:100%;aspect-ratio:3 / 1; }
 }
+
+
+/* Develop the loaded photograph in the viewer without scaling or cropping it. */
+@media (prefers-reduced-motion: no-preference) {
+  .photo-viewer[open] { animation: viewer-in 180ms ease-out both; }
+  .photo-viewer[open]::backdrop { animation: viewer-in 180ms ease-out both; }
+  .photo-viewer[open] #large-photo.is-developed { animation: photo-develop .32s ease-out both; }
+  @keyframes viewer-in { from { opacity: .8; } to { opacity: 1; } }
+}

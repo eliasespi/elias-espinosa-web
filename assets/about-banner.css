@@ -97,7 +97,7 @@ body[data-page="about"] .about-banner {
   animation: about-photo-reel 192s linear infinite;
   will-change: transform;
 }
-.about-banner.is-paused .about-banner-track { animation-play-state: paused; }
+.about-banner:is(.is-paused, .is-idle) .about-banner-track { animation-play-state: paused; }
 @keyframes about-photo-reel {
   from { transform: translate3d(0,0,0); }
   to { transform: translate3d(-50%,0,0); }
@@ -157,3 +157,4 @@ body[data-page="about"] .about-banner::before {
   .about-banner-reel[aria-hidden="true"] { display: none; }
   .about-banner-pause { display: none; }
 }
+

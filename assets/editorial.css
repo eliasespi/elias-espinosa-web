@@ -193,3 +193,16 @@ body[data-page="404"] .page-hero .eyebrow{font-size:14px;letter-spacing:0;font-w
  .photo-carousel-controls button{width:44px;height:44px}
  .site-footer>div{gap:12px;font-size:12px}
 }
+
+
+/* A brief photographic dissolve between public pages; native navigation and history remain intact. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: editorial-out 160ms ease-out both; }
+  ::view-transition-new(root) { animation: editorial-in 230ms ease-out both; }
+  @keyframes editorial-out { to { opacity: 0; } }
+  @keyframes editorial-in { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

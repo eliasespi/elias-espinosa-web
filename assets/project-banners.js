@@ -6,6 +6,7 @@
   const word = letters?.textContent || '';
   let typeTimer;
   let observer;
+  const lastRevealed = new WeakMap();
   function finishTyping() {
     clearTimeout(typeTimer);
     if (letters) letters.textContent = word;
@@ -13,6 +14,9 @@
   }
   function reveal(banner, replay = false) {
     if (motion.matches || (!replay && banner.classList.contains('is-entered'))) return;
+    const now = performance.now();
+    if (replay && now - (lastRevealed.get(banner) ?? -Infinity) < 2400) return;
+    lastRevealed.set(banner, now);
     if (replay) {
       observer?.unobserve(banner);
       // Restart the CSS ink stroke / grid animation even on a previously visited banner.
@@ -66,4 +70,6 @@
     finishTyping();
   });
   window.addEventListener('pagehide', finishTyping);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) finishTyping(); });
 })();
+

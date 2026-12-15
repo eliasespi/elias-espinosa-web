@@ -1,4 +1,5 @@
 import { createTimeline, stagger } from './vendor/anime-5.0.1.esm.min.js';
+import Ola from './vendor/ola-1.2.2.esm.js';
 
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const photograph = document.querySelector('.hero-photograph');
@@ -25,30 +26,30 @@ if (photograph && name && links.length && !motion.matches) {
   intro = createTimeline({ autoplay: false, onComplete: cleanup });
   intro
     .add(photograph, {
-      scale: { from: 1.045, to: 1 },
-      opacity: { from: .76, to: 1 },
-      duration: 1450,
+      scale: { from: 1.025, to: 1 },
+      opacity: { from: .88, to: 1 },
+      duration: 1100,
       ease: 'outQuart'
     }, 0)
     .add(name, {
-      opacity: { from: .15, to: 1 },
-      y: { from: 9, to: 0 },
-      duration: 900,
+      opacity: { from: .72, to: 1 },
+      y: { from: 5, to: 0 },
+      duration: 650,
       ease: 'outQuart'
     }, 100)
     .add(links, {
-      opacity: { from: .12, to: 1 },
-      y: { from: 10, to: 0 },
-      duration: 720,
-      delay: stagger(105),
+      opacity: { from: .70, to: 1 },
+      y: { from: 5, to: 0 },
+      duration: 480,
+      delay: stagger(65),
       ease: 'outQuart'
-    }, 380);
+    }, 220);
 
   if (rule) {
     intro.add(rule, {
       scaleX: { from: 0, to: 1 },
       opacity: { from: 0, to: 1 },
-      duration: 950,
+      duration: 750,
       ease: 'outQuart'
     }, 350);
   }
@@ -65,28 +66,23 @@ const light = document.querySelector('.home-cursor-light');
 const precisePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
 if (home && light) {
-  let frame = 0, lastTime = 0, active = false;
-  let x = 0, y = 0, targetX = 0, targetY = 0;
+  let frame = 0, active = false, position = null;
+  let targetX = 0, targetY = 0, settledAt = 0;
+  const duration = 180;
 
-  function place() {
+  function place(x, y) {
     light.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
   }
 
   function track(time) {
     frame = 0;
-    const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16;
-    lastTime = time;
-    const ease = 1 - Math.exp(-elapsed / 90);
-    x += (targetX - x) * ease;
-    y += (targetY - y) * ease;
-    if (Math.hypot(targetX - x, targetY - y) < .35) {
-      x = targetX;
-      y = targetY;
-      lastTime = 0;
-      place();
+    if (!active || !position || document.hidden) return;
+    const x = position.x, y = position.y;
+    if (time >= settledAt) {
+      place(targetX, targetY);
       return;
     }
-    place();
+    place(x, y);
     frame = requestAnimationFrame(track);
   }
 
@@ -94,29 +90,36 @@ if (home && light) {
     light.classList.remove('is-visible');
     active = false;
     if (frame) cancelAnimationFrame(frame);
-    frame = lastTime = 0;
+    frame = settledAt = 0;
+    position = null;
   }
 
   home.addEventListener('pointermove', event => {
-    if (motion.matches || !precisePointer.matches || event.pointerType !== 'mouse') return hide();
+    if (motion.matches || !precisePointer.matches || event.pointerType !== 'mouse' || document.hidden) return hide();
     const bounds = home.getBoundingClientRect();
-    targetX = event.clientX - bounds.left;
-    targetY = event.clientY - bounds.top;
+    const x = Math.max(0, Math.min(bounds.width, event.clientX - bounds.left));
+    const y = Math.max(0, Math.min(bounds.height, event.clientY - bounds.top));
+    if (active && x === targetX && y === targetY) return;
+    targetX = x;
+    targetY = y;
     if (!active) {
-      x = targetX;
-      y = targetY;
-      place();
+      position = Ola({ x, y }, duration);
+      place(x, y);
       active = true;
       light.classList.add('is-visible');
-    } else if (!frame) {
-      frame = requestAnimationFrame(track);
+      return;
     }
+    position.set({ x, y });
+    settledAt = performance.now() + duration;
+    if (!frame) frame = requestAnimationFrame(track);
   }, { passive: true });
 
   home.addEventListener('pointerleave', hide);
   home.addEventListener('pointercancel', hide);
   window.addEventListener('blur', hide);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hide(); });
   window.addEventListener('pagehide', hide);
   motion.addEventListener('change', hide);
   precisePointer.addEventListener('change', hide);
 }
+
