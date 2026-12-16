@@ -26,24 +26,24 @@ if (photograph && name && links.length && !motion.matches) {
   intro = createTimeline({ autoplay: false, onComplete: cleanup });
   intro
     .add(photograph, {
-      scale: { from: 1.025, to: 1 },
+      scale: { from: 1.045, to: 1 },
       opacity: { from: .88, to: 1 },
-      duration: 1100,
+      duration: 1700,
       ease: 'outQuart'
     }, 0)
     .add(name, {
-      opacity: { from: .72, to: 1 },
-      y: { from: 5, to: 0 },
-      duration: 650,
+      opacity: { from: .52, to: 1 },
+      y: { from: 18, to: 0 },
+      duration: 900,
       ease: 'outQuart'
     }, 100)
     .add(links, {
-      opacity: { from: .70, to: 1 },
-      y: { from: 5, to: 0 },
-      duration: 480,
+      opacity: { from: .68, to: 1 },
+      y: { from: 10, to: 0 },
+      duration: 660,
       delay: stagger(65),
       ease: 'outQuart'
-    }, 220);
+    }, 290);
 
   if (rule) {
     intro.add(rule, {
