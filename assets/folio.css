@@ -1,0 +1,85 @@
+/* Shared photographic controls */
+:root { --print-ease:cubic-bezier(.22,1,.36,1) }
+@media (prefers-reduced-motion:no-preference){
+  @view-transition { navigation:auto }
+  ::view-transition-old(root){animation-duration:210ms}
+  ::view-transition-new(root){animation-duration:320ms}
+}
+body[data-page=home] .editorial-home .home-name {
+  font-size:clamp(42px,min(8.2vw,12svh),128px);
+  letter-spacing:-.062em;
+  margin-top:max(4svh,env(safe-area-inset-top));
+  text-shadow:0 2px 26px #0003;
+}
+body[data-page=home] .editorial-home::before {
+  background:linear-gradient(#101010a8, #10101045 22%, transparent 41%, transparent 58%, #10101035 74%, #101010c4);
+}
+.folio-frame {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .68s var(--print-ease);
+}
+.folio-frame.current {opacity:1}
+.folio-controls {
+  display:flex;align-items:center;gap:4px;color:#fffdf7;
+  font:500 12px/1 var(--sans);font-variant-numeric:tabular-nums;
+}
+.editorial-home .folio-controls {
+  position:absolute;right:4vw;bottom:max(clamp(26px,6svh,66px),calc(env(safe-area-inset-bottom) + 18px));
+}
+.folio-controls button,.folio-close,.reel-open,.copy-email {
+  appearance:none;background:transparent;color:inherit;border:none;
+  min-height:44px;min-width:44px;cursor:pointer;padding:0;font:inherit;
+}
+.folio-controls svg {width:23px;display:block;margin:auto;transition:transform .35s var(--print-ease)}
+.folio-controls button:first-child:hover svg{transform:translateX(-4px)}
+.folio-controls button:last-child:hover svg{transform:translateX(4px)}
+.folio-controls output {letter-spacing:.08em;text-shadow:0 1px 5px #0006}
+@media(max-width:900px){
+  .editorial-home .folio-controls{right:50%;transform:translateX(50%);bottom:calc(78px + env(safe-area-inset-bottom))}
+  body[data-page=home] .editorial-home .editorial-hero-action{bottom:calc(20px + env(safe-area-inset-bottom))}
+  body[data-page=home] .editorial-home .home-name{font-size:min(13vw,12svh);margin-top:max(6svh,26px)}
+}
+@media(max-height:480px){
+  .editorial-home .folio-controls{bottom:calc(55px + env(safe-area-inset-bottom))}
+  body[data-page=home] .editorial-home .editorial-hero-action{bottom:6px}
+}
+.reel-open {position:absolute;left:var(--gutter);bottom:24px;color:#fff;font:500 13px var(--sans);text-shadow:0 1px 4px #000}
+.about-banner-reel img{cursor:zoom-in}
+.about-banner:has(.reel-open:focus-visible) .about-banner-track,
+body:has(.folio-dialog[open]) .about-banner-track{animation-play-state:paused}
+.folio-dialog {background:#191919;color:#fffdf7;width:100vw;height:100dvh;max-height:none;max-width:none;border:none;margin:0;padding:0}
+.folio-dialog[open]{display:grid;grid-template-rows:60px minmax(0,1fr) 76px;justify-items:center;align-items:center}
+.folio-close{justify-self:end;margin-right:4vw;font:500 14px var(--sans)}
+.folio-dialog img {width:92vw;height:100%;object-fit:contain;min-height:0}
+html:has(.folio-dialog[open]){overflow:hidden}
+#large-photo,.folio-dialog img,.editorial-home{touch-action:pan-y pinch-zoom}
+.photo-viewer button{min-width:44px;min-height:44px}
+@media(hover:none){
+  .hub-card.has-photo .hub-card-label{background:linear-gradient(transparent,#1118)}
+  .hub-card.has-photo .hub-card-wordmark,.hub-card .hub-card-state{opacity:1;transform:none}
+}
+.project-index-page .project-banner-link::after {
+  content:'→';position:absolute;bottom:var(--banner-inset);right:var(--banner-inset);
+  font:400 26px/1 var(--sans);transition:transform .36s var(--print-ease);opacity:.84;
+}
+.project-index-page #nextshelved::after{content:'↗'}
+.project-index-page #nextshelved:is(:hover,:focus-visible)::after{transform:translate(4px,-4px)}
+.project-index-page #fieldwork:is(:hover,:focus-visible)::after{transform:translateX(5px)}
+@media(hover:hover) and (min-height:650px) and (min-width:900px) and (prefers-reduced-motion:no-preference){
+  body.project-index-page[data-page=projects] .project-directory{transition:grid-template-rows .65s var(--print-ease)}
+  body.project-index-page[data-page=projects] .project-directory:has(#nextshelved:is(:hover,:focus-visible)){grid-template-rows:minmax(0,1.14fr) minmax(0,.86fr)}
+  body.project-index-page[data-page=projects] .project-directory:has(#fieldwork:is(:hover,:focus-visible)){grid-template-rows:minmax(0,.86fr) minmax(0,1.14fr)}
+}
+.copy-email {grid-column:1/-1;justify-self:center;font:500 13px var(--sans);color:white;text-shadow:0 1px 6px #111;display:flex;gap:10px;align-items:center}
+.copy-email svg{width:15px}
+.copy-email:hover{text-decoration:underline;text-underline-offset:4px}
+.fw-tabs.has-marker{position:relative}
+.fw-tabs.has-marker .fw-tab[aria-selected=true]::after{display:none}
+.fw-marker{position:absolute;bottom:0;left:0;height:2px;background:currentColor;pointer-events:none;transition:transform .4s var(--print-ease),width .4s var(--print-ease)}
+.fw-agent[aria-pressed=true] .fw-agent-avatar{background:#354937;color:white}
+.fw-agent,.fw-agent-avatar,.fw-task{transition:background-color .25s,color .25s}
+.fw-task:has(:checked) strong{text-decoration:line-through;text-decoration-thickness:1px;opacity:.68}
+:is(.folio-controls button,.folio-close,.copy-email,.reel-open):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  .folio-frame,.folio-controls svg,.fw-marker,.fw-agent,.fw-agent-avatar,.fw-task,.project-index-page .project-banner-link::after{transition:none}
+}
