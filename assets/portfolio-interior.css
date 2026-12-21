@@ -1,0 +1,91 @@
+@font-face {
+  font-family: "EE Raster";
+  src: url("/assets/ee-raster.woff") format("woff");
+  font-display: swap;
+}
+:root {
+  --ee-type:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ee-display:"EE Raster",var(--ee-type);
+  --ee-white:#f6f5ef;
+  --ee-black:#141414;
+  --ee-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 35 21'%3E%3Cpath id='e' d='M0 0H16V2H15V4H4V8H14V12H4V17H15V19H16V21H0Z'/%3E%3Cuse href='%23e' x='19'/%3E%3C/svg%3E");
+}
+body[data-page] .site-header,body[data-page] .site-footer{
+  --ee-fg:var(--ee-white);--ee-bg:var(--ee-black);
+  color:var(--ee-fg);background:var(--ee-bg);font-family:var(--ee-type);
+}
+body[data-page="404"] :is(.site-header,.site-footer){--ee-fg:#191919;--ee-bg:#f6f5f1}
+body[data-page] .site-header .nav-bar,body[data-page] .site-footer.wrap{
+  width:89%;max-width:none;margin-inline:auto;border-color:transparent;
+}
+body[data-page] .site-header .brand,body[data-page] .site-footer .brand{
+  display:flex;align-items:center;width:49px;min-height:44px;
+  font-size:0;letter-spacing:0;color:var(--ee-fg);flex-shrink:0;
+}
+body[data-page] :is(.site-header,.site-footer) .brand::before,
+.studio .topbar .brand::before{
+  content:"";display:block;width:100%;aspect-ratio:35/21;background:currentColor;
+  mask:var(--ee-mark) center/contain no-repeat;-webkit-mask:var(--ee-mark) center/contain no-repeat;
+}
+body[data-page] .site-footer .brand{width:34px}
+body[data-page] .site-footer a,body[data-page] .site-footer>div>span{color:var(--ee-fg)}
+body[data-page] .site-header .site-nav a,body[data-page] .site-header .nav-toggle{
+  font:400 15px/1.5 var(--ee-type);letter-spacing:-.026em;color:var(--ee-fg);text-transform:none;
+}
+body[data-page] .site-nav a::after{bottom:10px;background:currentColor}
+body[data-page] .site-nav a[aria-current]::after{right:0;transform:scaleX(1)}
+@media(min-width:701px){
+  body[data-page] .site-header .nav-bar{display:grid;grid-template-columns:1fr auto 1fr;gap:0}
+  body[data-page] #site-nav{grid-column:2;gap:3.3vw}
+}
+@media(max-width:700px){
+  body[data-page] .site-header .brand{width:40px}
+  body[data-page] .site-header #site-nav.is-open{background:var(--ee-bg);padding-inline:5.5vw}
+}
+body[data-page].project-index-page,body[data-page].fieldwork-page,body.fieldwork-page::before,
+body[data-page].photography-archive,body.photography-archive::before{background:var(--ee-black)}
+body[data-page].photography-archive{
+  --photo-bg:var(--ee-black);--photo-ink:var(--ee-white);--photo-muted:#c5c4bd;
+  --photo-rule:#ffffff28;--sans:var(--ee-type);--gutter:5.5vw;
+}
+body.photography-archive .photo-intro #collection-title,
+body.fieldwork-page .fw-heading h1.fw-wordmark,
+body[data-page="404"] .page-hero h1,
+body[data-page="studio"] .studio .login h1{
+  font:400 clamp(34px,7.6vw,116px)/1.05 var(--ee-display);letter-spacing:0;
+  text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere;
+}
+body.photography-archive .photo-intro:has(.photo-back:not([hidden])){padding-top:70px}
+body.photography-archive .photo-back:not([hidden]) + #collection-title{font-size:clamp(30px,5.6vw,86px)}
+body.photography-archive .photo-intro .photo-back,.photography-archive .hub-directory summary,
+.photography-archive .photo-studio-link,.photography-archive .hub-admin,.photography-archive .hub-index button{
+  font:400 14px/1.5 var(--ee-type);letter-spacing:-.02em;
+}
+body.photography-archive .hub-card .hub-card-paper{background:linear-gradient(145deg,#282828,#1b1b1b)}
+body.photography-archive .hub-card:nth-child(even) .hub-card-paper{background:linear-gradient(145deg,#1f1f1f,#151515)}
+body.photography-archive .hub-card .hub-card-wordmark{
+  font:400 clamp(19px,2.25vw,36px)/1.12 var(--ee-display);text-transform:uppercase;
+  letter-spacing:0;opacity:1;overflow-wrap:anywhere;max-width:100%;
+}
+body.photography-archive .hub-card-state{font:400 13px/1.4 var(--ee-type);letter-spacing:0}
+body.photography-archive .album-lock-panel h2{font:400 26px/1.15 var(--ee-display);text-transform:uppercase;letter-spacing:0}
+.photography-archive .album-unlock :is(input,button){border-radius:5px;font-size:15px}
+.photography-archive .album-unlock input{font-size:16px}
+body.fieldwork-page .fw-heading .fw-description,body.fieldwork-page .fw-return{
+  font:400 16px/1.5 var(--ee-type);letter-spacing:-.022em;
+}
+body.fieldwork-page .fw-heading h1.fw-wordmark{font-size:clamp(38px,7vw,96px);color:var(--ee-white)}
+body[data-page="studio"] .studio .login h1{font-size:clamp(25px,4vw,36px)}
+body[data-page="studio"] .studio{font-family:var(--ee-type)}
+.studio .topbar .brand{display:flex;align-items:center;gap:14px}
+.studio .topbar .brand::before{width:38px;flex:none}
+.studio .sidebar-title h2{font:400 22px/1.2 var(--ee-display);text-transform:uppercase;letter-spacing:0}
+@media(max-width:700px){
+  body.photography-archive .photo-intro #collection-title{font-size:7.9vw}
+  body.photography-archive .hub-card .hub-card-wordmark{font-size:clamp(14px,3.8vw,22px)}
+  body.photography-archive .hub-card .hub-card-state{font-size:11px}
+  body.photography-archive .hub-card-label{padding:9px;gap:5px}
+  .studio .topbar .brand{gap:7px}.studio .topbar .brand::before{width:25px}
+}
+
+@media(max-width:600px){body.photography-archive .hub-card-label{min-height:0}body.photography-archive .hub-card .hub-card-wordmark{font-size:clamp(13px,3.65vw,21px)}}
