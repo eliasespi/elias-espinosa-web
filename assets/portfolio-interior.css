@@ -1,6 +1,6 @@
 @font-face {
   font-family: "EE Raster";
-  src: url("/assets/ee-raster.woff") format("woff");
+  src: url("/assets/ee-raster.woff?v=2") format("woff");
   font-display: swap;
 }
 :root {
