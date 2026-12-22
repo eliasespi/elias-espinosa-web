@@ -1,16 +1,6 @@
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const animate=(el,frames)=>{if(el.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate(frames,{duration:520,easing:'cubic-bezier(.2,.75,.2,1)'})};
 const dialog=$('dialog');
-const theme=$('#contrast');
-function applyTheme(dark){
- document.body.classList.toggle('dark',dark);
- theme.setAttribute('aria-pressed',String(dark));
-}
-try{applyTheme(sessionStorage.getItem('ee-dark')==='1')}catch{}
-theme.onclick=()=>{
- applyTheme(!document.body.classList.contains('dark'));
- try{sessionStorage.setItem('ee-dark',document.body.classList.contains('dark')?'1':'0')}catch{}
-};
 if(dialog){
 const photos=all('.gallery img');let current=0;
 function openImage(i){

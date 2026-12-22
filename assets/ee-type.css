@@ -11,11 +11,23 @@ body[data-page] :is(.site-header,.site-footer,.photo-main,.studio,.fw-heading) {
 body[data-page] .site-footer .brand::before { font-size:30px }
 .studio .topbar .brand::before { font-size:35px }
 header > a[aria-label="Elias Espinosa, home"] { font:600 42px/1 var(--ee-family);letter-spacing:-.055em }
-#home h1,#contact h1,#about h1 {
+#contact h1,#about h1 {
   font-family:var(--ee-family); font-weight:210; text-transform:uppercase;
   line-height:.89;letter-spacing:-.023em;text-align:center;
 }
-#home h1 { font-size:min(12vw,19svh) }
+#home h1 {
+  font:550 min(12.6vw,23svh)/.96 var(--ee-family);
+  letter-spacing:-.037em;
+  word-spacing:.018em;
+  text-transform:lowercase;
+  white-space:nowrap;
+  font-kerning:normal;
+  padding-right:.037em;
+}
+@media (max-aspect-ratio: 1/1) {
+  #home h1 { font-size:22.8vw; line-height:.81; top:36% }
+  #home h1 span { display:block }
+}
 #contact h1 { font-size:min(12vw,190px) }
 #about h1 {font-size:min(9vw,152px); text-align:left}
 body[data-page] .site-header .site-nav a,header > nav a { font-weight:450;letter-spacing:-.012em }
@@ -24,13 +36,12 @@ body.photography-archive .photo-intro #collection-title,
 body.fieldwork-page .fw-heading h1.fw-wordmark {letter-spacing:-.023em;line-height:.97}
 body.photography-archive .hub-card .hub-card-wordmark{letter-spacing:-.015em}
 @media(max-width:780px){
-  #home h1{font-size:19.6vw}
   #contact h1{font-size:18.7vw}
   #about h1{font-size:17vw}
   header > a[aria-label="Elias Espinosa, home"],body[data-page] .site-header .brand::before{font-size:36px}
-  #home h1,#contact h1,#about h1,body.photography-archive .photo-intro #collection-title{font-weight:250}
+  #contact h1,#about h1,body.photography-archive .photo-intro #collection-title{font-weight:250}
 }
 @media(max-height:450px) and (orientation:landscape){
-  #home h1{font-size:min(12vw,17svh);top:43%}
+  #home h1{font-size:min(12.6vw,21svh);top:43%}
   #contact h1{font-size:min(12vw,21svh)}
 }
