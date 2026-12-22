@@ -1,0 +1,36 @@
+@font-face {
+  font-family: "Urbanist";
+  src: url("/assets/fonts/Urbanist.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --ee-family:"Urbanist","Helvetica Neue",Helvetica,Arial,sans-serif }
+body[data-page] { --sans:var(--ee-family); font-family:var(--ee-family) }
+body[data-page] :is(.site-header,.site-footer,.photo-main,.studio,.fw-heading) { font-family:var(--ee-family) }
+body[data-page] .site-footer .brand::before { font-size:30px }
+.studio .topbar .brand::before { font-size:35px }
+header > a[aria-label="Elias Espinosa, home"] { font:600 42px/1 var(--ee-family);letter-spacing:-.055em }
+#home h1,#contact h1,#about h1 {
+  font-family:var(--ee-family); font-weight:210; text-transform:uppercase;
+  line-height:.89;letter-spacing:-.023em;text-align:center;
+}
+#home h1 { font-size:min(12vw,19svh) }
+#contact h1 { font-size:min(12vw,190px) }
+#about h1 {font-size:min(9vw,152px); text-align:left}
+body[data-page] .site-header .site-nav a,header > nav a { font-weight:450;letter-spacing:-.012em }
+#about p,.links {letter-spacing:-.008em}
+body.photography-archive .photo-intro #collection-title,
+body.fieldwork-page .fw-heading h1.fw-wordmark {letter-spacing:-.023em;line-height:.97}
+body.photography-archive .hub-card .hub-card-wordmark{letter-spacing:-.015em}
+@media(max-width:780px){
+  #home h1{font-size:19.6vw}
+  #contact h1{font-size:18.7vw}
+  #about h1{font-size:17vw}
+  header > a[aria-label="Elias Espinosa, home"],body[data-page] .site-header .brand::before{font-size:36px}
+  #home h1,#contact h1,#about h1,body.photography-archive .photo-intro #collection-title{font-weight:250}
+}
+@media(max-height:450px) and (orientation:landscape){
+  #home h1{font-size:min(12vw,17svh);top:43%}
+  #contact h1{font-size:min(12vw,21svh)}
+}
